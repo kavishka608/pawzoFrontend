@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --ink: #0f172a;
+  }
+  html,
+  body {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  body {
+    @apply font-sans;
+    -webkit-tap-highlight-color: transparent;
+  }
+  ::selection {
+    @apply bg-primary-100 text-primary-900;
+  }
+}
+
+@layer components {
+  .prose-pawzo p {
+    @apply text-sm leading-relaxed text-slate-600;
+  }
+  .kv {
+    @apply grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3;
+  }
+  .kv dt {
+    @apply text-xs font-semibold uppercase tracking-wide text-slate-400;
+  }
+  .kv dd {
+    @apply mt-0.5 font-medium text-slate-800;
+  }
+}
+
+/* Leaflet tweaks for the light UI */
+.leaflet-container {
+  font-family: inherit;
+  background: #eef2f7;
+}
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
+}
