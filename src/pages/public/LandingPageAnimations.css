@@ -1,0 +1,151 @@
+
+/* ==========================================
+   PAWZO LANDING PAGE ANIMATIONS
+   Developed by Veroa
+========================================== */
+
+/* HERO TEXT ENTRANCE */
+@keyframes pawzo-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HERO IMAGE ZOOM */
+@keyframes pawzo-photo-enter {
+  from {
+    opacity: 0.65;
+    transform: scale(1.06);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* FLOATING PAW AND HEART */
+@keyframes pawzo-float {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-13px) rotate(5deg);
+  }
+}
+
+.pawzo-hero-content {
+  animation: pawzo-hero-enter 0.85s
+    cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.pawzo-hero-photo {
+  animation: pawzo-photo-enter 1.6s ease-out both;
+  transform-origin: center;
+}
+
+.pawzo-float {
+  animation: pawzo-float 5s ease-in-out infinite;
+}
+
+.pawzo-float-delay {
+  animation: pawzo-float 6.5s ease-in-out -2s infinite;
+}
+
+/* SCROLL REVEAL */
+.pawzo-motion-ready .pawzo-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+
+  transition:
+    opacity 0.75s ease,
+    transform 0.75s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.pawzo-motion-ready .pawzo-reveal.pawzo-reveal-left {
+  transform: translateX(-34px);
+}
+
+.pawzo-motion-ready .pawzo-reveal.pawzo-reveal-right {
+  transform: translateX(34px);
+}
+
+.pawzo-motion-ready .pawzo-reveal.pawzo-visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* FEATURE CARD HOVER */
+.pawzo-feature-card {
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    opacity 0.75s ease;
+}
+
+.pawzo-motion-ready .pawzo-feature-card.pawzo-visible:hover {
+  box-shadow: 0 16px 40px rgba(80, 70, 150, 0.12);
+  border-color: rgba(120, 100, 220, 0.3);
+  transform: translateY(-5px);
+}
+
+/* MARKETPLACE CARD HOVER */
+.pawzo-listing-grid > * {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.pawzo-listing-grid > *:hover {
+  transform: translateY(-5px);
+}
+
+/* FINAL CTA ANIMATION */
+.pawzo-cta {
+  transition:
+    box-shadow 0.3s ease,
+    opacity 0.75s ease,
+    transform 0.75s ease;
+}
+
+.pawzo-cta:hover {
+  box-shadow: 0 20px 48px rgba(24, 32, 62, 0.18);
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+
+  .pawzo-hero-content,
+  .pawzo-hero-photo,
+  .pawzo-float,
+  .pawzo-float-delay {
+    animation: none !important;
+  }
+
+  .pawzo-motion-ready .pawzo-reveal,
+  .pawzo-motion-ready .pawzo-reveal.pawzo-reveal-left,
+  .pawzo-motion-ready .pawzo-reveal.pawzo-reveal-right {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .pawzo-feature-card,
+  .pawzo-listing-grid > *,
+  .pawzo-cta {
+    transition: none !important;
+  }
+
+  .pawzo-motion-ready .pawzo-feature-card.pawzo-visible:hover,
+  .pawzo-listing-grid > *:hover {
+    transform: none !important;
+  }
+}
