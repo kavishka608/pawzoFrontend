@@ -1,0 +1,763 @@
+
+/* ==========================================
+   PAWZO - PREMIUM PET DETAIL PAGE
+   Purple / Lavender Theme
+========================================== */
+
+.pawzo-pet-detail {
+  --pet-primary: #6845e9;
+  --pet-primary-dark: #5234bf;
+  --pet-text: #19163e;
+  --pet-muted: #777f94;
+  --pet-border: #e8dffb;
+
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  color: var(--pet-text);
+}
+
+/* ==========================================
+   01. HEADER
+========================================== */
+
+.pawzo-pet-header {
+  position: relative;
+  min-height: 125px;
+  padding: 4px 4px 15px;
+}
+
+.pawzo-pet-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+
+  margin-bottom: 14px;
+
+  color: #666483;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.pawzo-pet-back:hover {
+  color: var(--pet-primary);
+}
+
+.pawzo-pet-heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.pawzo-pet-heading-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+
+  border: 1px solid #e5dafa;
+  border-radius: 22px;
+
+  color: #6c40e7;
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #f5eeff
+  );
+
+  box-shadow: 0 5px 14px rgba(89, 63, 171, 0.08);
+}
+
+.pawzo-pet-heading-text h1 {
+  margin: 0;
+
+  font-size: clamp(25px, 2.5vw, 34px);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+
+  color: #151336;
+}
+
+.pawzo-pet-heading-text p {
+  margin-top: 7px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #6d7092;
+}
+
+.pawzo-pet-header-decoration {
+  position: absolute;
+  right: 15%;
+  top: 12px;
+
+  width: 65px;
+  height: 65px;
+
+  color: #e4dafa;
+  opacity: 0.5;
+  transform: rotate(-20deg);
+  pointer-events: none;
+}
+
+/* ==========================================
+   02. PET TABS
+========================================== */
+
+.pawzo-pet-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  margin-top: 12px;
+  margin-bottom: 22px;
+
+  border-bottom: 1px solid #e9e3f4;
+
+  scrollbar-width: none;
+}
+
+.pawzo-pet-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.pawzo-pet-tab {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 45px;
+  padding: 10px 18px;
+
+  flex-shrink: 0;
+
+  border: none;
+  border-bottom: 2px solid transparent;
+
+  background: transparent;
+  color: #747b8d;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.pawzo-pet-tab:hover {
+  color: #6845e9;
+  background: #f4efff;
+}
+
+.pawzo-pet-tab-active {
+  color: #6240dc;
+  font-weight: 700;
+  border-bottom-color: #6c45eb;
+}
+
+.pawzo-pet-tab:focus-visible {
+  outline: 2px solid #7855e9;
+  outline-offset: -3px;
+}
+
+/* ==========================================
+   03. CONTENT BACKGROUND
+========================================== */
+
+.pawzo-pet-content {
+  min-width: 0;
+}
+
+.pawzo-pet-overview {
+  width: 100%;
+}
+
+/* ==========================================
+   04. OVERVIEW GRID
+========================================== */
+
+/*
+  Targets the direct card grid inside
+  the existing OverviewTab component.
+*/
+
+.pawzo-pet-overview > div {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.3fr);
+
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Main Photos and Profile Cards */
+
+.pawzo-pet-overview > div > * {
+  min-width: 0;
+
+  border: 1px solid #e7defa !important;
+  border-radius: 24px !important;
+
+  background: rgba(255, 255, 255, 0.98) !important;
+
+  box-shadow:
+    0 5px 12px rgba(73, 48, 150, 0.035),
+    0 13px 28px rgba(73, 48, 150, 0.08) !important;
+}
+
+/* ==========================================
+   05. PHOTO GALLERY
+========================================== */
+
+.pawzo-pet-overview > div > :first-child .aspect-square {
+  aspect-ratio: auto !important;
+
+  height: clamp(
+    210px,
+    calc(100dvh - 485px),
+    340px
+  ) !important;
+
+  max-height: 340px;
+
+  overflow: hidden;
+  border-radius: 19px;
+
+  background: #f2eefb;
+}
+
+.pawzo-pet-overview > div > :first-child .aspect-square img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain !important;
+  object-position: center;
+}
+
+.pawzo-pet-overview > div > :first-child img {
+  transition: transform 0.3s ease;
+}
+
+/* Gallery thumbnail strip */
+
+.pawzo-pet-overview > div > :first-child .flex.overflow-x-auto {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+/* ==========================================
+   06. PROFILE DETAILS
+========================================== */
+
+/* Existing profile key/value structure */
+
+.pawzo-pet-overview .kv {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pawzo-pet-overview .kv > div {
+  min-width: 0;
+
+  padding: 13px 12px;
+
+  border: 1px solid #f0ebff;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    145deg,
+    #faf8ff,
+    #f7f4ff
+  );
+}
+
+.pawzo-pet-overview .kv dt {
+  margin: 0 0 6px;
+
+  color: #72758e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pawzo-pet-overview .kv dd {
+  margin: 0;
+
+  color: #1b1940;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* Characteristics */
+
+.pawzo-pet-overview .kv + div {
+  margin-top: 18px;
+}
+
+.pawzo-pet-overview .kv + div > p:last-child {
+  padding: 14px 16px;
+
+  border: 1px solid #ece4ff;
+  border-radius: 14px;
+
+  background: #f7f2ff;
+  color: #3a3459;
+}
+
+/* ==========================================
+   07. BUTTONS
+========================================== */
+
+.pawzo-pet-overview button {
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pawzo-pet-overview button:hover {
+  transform: translateY(-1px);
+}
+
+.pawzo-pet-overview button:focus-visible {
+  outline: 2px solid #7654eb;
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   08. TABLET
+========================================== */
+
+@media (max-width: 1023px) {
+  .pawzo-pet-overview > div {
+    grid-template-columns: 1fr;
+  }
+
+  .pawzo-pet-overview > div > :first-child .aspect-square {
+    height: 320px !important;
+    max-height: none;
+  }
+
+  .pawzo-pet-overview .kv {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   09. MOBILE
+========================================== */
+
+@media (max-width: 640px) {
+  .pawzo-pet-header {
+    min-height: 110px;
+  }
+
+  .pawzo-pet-heading-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 17px;
+  }
+
+  .pawzo-pet-heading-icon svg {
+    width: 26px;
+  }
+
+  .pawzo-pet-heading-text h1 {
+    font-size: 27px;
+  }
+
+  .pawzo-pet-header-decoration {
+    display: none;
+  }
+
+  .pawzo-pet-tabs {
+    margin-bottom: 15px;
+  }
+
+  .pawzo-pet-tab {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+
+  .pawzo-pet-overview > div {
+    gap: 14px;
+  }
+
+  .pawzo-pet-overview > div > * {
+    border-radius: 19px !important;
+  }
+
+  .pawzo-pet-overview > div > :first-child .aspect-square {
+    height: 265px !important;
+  }
+
+  .pawzo-pet-overview .kv {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .pawzo-pet-overview .kv > div {
+    padding: 10px;
+  }
+}
+
+/* ==========================================
+   10. ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pawzo-pet-detail *,
+  .pawzo-pet-detail *::before,
+  .pawzo-pet-detail *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .pawzo-pet-overview button:hover {
+    transform: none !important;
+  }
+}
+
+/* ==========================================
+   PAWZO PREMIUM PET OVERVIEW
+   Photos + Profile Redesign
+========================================== */
+
+/* MAIN TWO-COLUMN LAYOUT */
+
+.pawzo-pet-overview > .pawzo-overview-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.95fr)
+    minmax(0, 1.3fr);
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* BOTH CARDS */
+
+.pawzo-pet-overview .pawzo-overview-grid > * {
+  min-width: 0;
+  border: 1px solid #e6dcfa !important;
+  border-radius: 25px !important;
+  background: #fff !important;
+
+  box-shadow:
+    0 5px 15px rgba(79, 53, 154, 0.04),
+    0 14px 28px rgba(79, 53, 154, 0.08) !important;
+}
+
+/* ==========================================
+   PHOTOS CARD
+========================================== */
+
+.pawzo-overview-gallery {
+  min-width: 0;
+}
+
+/* Compact main photo */
+
+.pawzo-pet-overview
+.pawzo-overview-gallery
+.aspect-square {
+  aspect-ratio: auto !important;
+
+  height: clamp(
+    190px,
+    calc(100dvh - 430px),
+    355px
+  ) !important;
+
+  min-height: 190px;
+  max-height: 355px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #f5f1ff;
+}
+
+/* Preserve pet photo proportions */
+
+.pawzo-pet-overview
+.pawzo-overview-gallery
+.aspect-square img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  object-position: center;
+}
+
+/* Gallery thumbnails */
+
+.pawzo-overview-gallery
+.flex.overflow-x-auto {
+  gap: 10px;
+  margin-top: 8px;
+  padding-bottom: 4px;
+}
+
+.pawzo-overview-photo-note {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+
+  color: #85829a;
+  font-size: 11px;
+}
+
+/* ==========================================
+   PROFILE CARD
+========================================== */
+
+/* Profile information grid */
+
+.pawzo-pet-overview .pawzo-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+
+  margin: 0;
+}
+
+/* Individual profile item */
+
+.pawzo-profile-field {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+
+  padding: 15px 12px;
+
+  border: 1px solid #f0eaff;
+  border-radius: 17px;
+
+  background: linear-gradient(
+    145deg,
+    #faf8ff,
+    #f5f1ff
+  );
+
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pawzo-profile-field:hover {
+  transform: translateY(-2px);
+  border-color: #d9cbff;
+}
+
+/* Icons */
+
+.pawzo-profile-field-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 33px;
+  height: 33px;
+
+  color: #7249e9;
+}
+
+/* Field content */
+
+.pawzo-profile-field-content {
+  min-width: 0;
+  flex: 1;
+}
+
+.pawzo-profile-field dt {
+  margin: 0 0 5px;
+
+  color: #74718d;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pawzo-profile-field dd {
+  margin: 0;
+
+  color: #191638;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   CHARACTERISTICS
+========================================== */
+
+.pawzo-profile-characteristics {
+  margin-top: 23px;
+  padding-top: 20px;
+
+  border-top: 1px solid #e9e2fa;
+}
+
+.pawzo-characteristics-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pawzo-characteristics-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  border-radius: 13px;
+  background: #efe8ff;
+  color: #7045e7;
+}
+
+.pawzo-characteristics-heading p {
+  color: #392193;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pawzo-characteristics-text {
+  margin-top: 10px;
+  padding: 14px 17px;
+
+  border: 1px solid #ece4ff;
+  border-radius: 15px;
+
+  background: #f7f3ff;
+  color: #34304d;
+
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   SMALL DESKTOP / TABLET
+========================================== */
+
+@media (min-width: 1024px) and (max-width: 1250px) {
+  .pawzo-pet-overview .pawzo-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pawzo-profile-field {
+    padding: 12px 10px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .pawzo-pet-overview > .pawzo-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pawzo-pet-overview
+  .pawzo-overview-gallery
+  .aspect-square {
+    height: 330px !important;
+    max-height: none;
+  }
+
+  .pawzo-pet-overview .pawzo-profile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 640px) {
+  .pawzo-pet-overview > .pawzo-overview-grid {
+    gap: 15px;
+  }
+
+  .pawzo-pet-overview .pawzo-overview-grid > * {
+    border-radius: 19px !important;
+  }
+
+  .pawzo-pet-overview
+  .pawzo-overview-gallery
+  .aspect-square {
+    height: 260px !important;
+  }
+
+  .pawzo-pet-overview .pawzo-profile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .pawzo-profile-field {
+    gap: 7px;
+    padding: 10px 8px;
+  }
+
+  .pawzo-profile-field-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .pawzo-profile-field-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .pawzo-profile-field dt {
+    font-size: 10px;
+  }
+
+  .pawzo-profile-field dd {
+    font-size: 12px;
+  }
+
+  .pawzo-profile-characteristics {
+    margin-top: 16px;
+    padding-top: 15px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pawzo-profile-field {
+    transition: none !important;
+  }
+
+  .pawzo-profile-field:hover {
+    transform: none !important;
+  }
+}
