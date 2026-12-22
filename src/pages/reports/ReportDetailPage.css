@@ -1,0 +1,810 @@
+
+/* ==========================================
+   PAWZO REPORT DETAILS
+   Compact Three-Column Desktop Layout
+   Developed by Veroa
+========================================== */
+
+.pawzo-rd-page {
+  --rd-purple: #6945e8;
+  --rd-border: #e8e1f6;
+
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  margin: 0 auto;
+  padding-bottom: 18px;
+
+  color: #211a43;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+.pawzo-rd-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+
+  margin-bottom: 13px;
+  padding: 0 0 12px;
+
+  border-bottom: 1px solid var(--rd-border);
+}
+
+.pawzo-rd-heading {
+  min-width: 0;
+}
+
+.pawzo-rd-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  margin-bottom: 7px;
+
+  color: #6b4cd5;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.pawzo-rd-back:hover {
+  text-decoration: underline;
+}
+
+.pawzo-rd-heading-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pawzo-rd-heading-icon,
+.pawzo-rd-title-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  background: #f0eaff;
+  color: #6c46e5;
+
+  border-radius: 11px;
+}
+
+.pawzo-rd-heading-icon {
+  width: 41px;
+  height: 41px;
+}
+
+.pawzo-rd-heading-copy {
+  min-width: 0;
+}
+
+.pawzo-rd-eyebrow {
+  display: block;
+
+  color: #724de0;
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pawzo-rd-heading h1 {
+  color: #211746;
+
+  font-size: clamp(23px, 2.3vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+
+  overflow-wrap: anywhere;
+}
+
+.pawzo-rd-heading-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ==========================================
+   MAIN GRID
+========================================== */
+
+.pawzo-rd-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.06fr)
+    minmax(0, 1.08fr)
+    minmax(0, 1fr);
+
+  gap: 14px;
+  align-items: start;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.pawzo-rd-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  min-width: 0;
+}
+
+/* ==========================================
+   CARDS
+========================================== */
+
+.pawzo-rd-card {
+  min-width: 0;
+
+  border: 1px solid var(--rd-border) !important;
+  border-radius: 19px !important;
+
+  background: #fff !important;
+
+  box-shadow:
+    0 6px 18px rgba(56, 39, 115, 0.06) !important;
+}
+
+/* Reduce card padding on desktop */
+
+@media (min-width: 1200px) {
+  .pawzo-rd-gallery-card,
+  .pawzo-rd-details-card,
+  .pawzo-rd-status-card,
+  .pawzo-rd-contact-card {
+    padding: 14px !important;
+  }
+}
+
+.pawzo-rd-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 11px;
+}
+
+.pawzo-rd-title-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.pawzo-rd-card-title h2,
+.pawzo-rd-map-title h2 {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pawzo-rd-photo-count {
+  margin-left: auto;
+
+  color: #7c7294;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   PHOTO GALLERY
+========================================== */
+
+.pawzo-rd-main-photo {
+  position: relative;
+  overflow: hidden;
+
+  height: 240px;
+
+  border-radius: 14px;
+  background: #f5f1fa;
+}
+
+.pawzo-rd-main-photo > img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center;
+}
+
+.pawzo-rd-main-photo button {
+  position: absolute;
+
+  display: grid;
+  place-items: center;
+
+  width: 31px;
+  height: 31px;
+
+  border-radius: 50%;
+
+  background: white;
+  color: #6842e1;
+
+  box-shadow:
+    0 3px 11px rgba(0, 0, 0, 0.13);
+}
+
+.pawzo-rd-main-photo button:hover {
+  background: #eee7ff;
+}
+
+.pawzo-rd-expand {
+  top: 9px;
+  right: 9px;
+}
+
+.pawzo-rd-photo-prev {
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pawzo-rd-photo-next {
+  right: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* ==========================================
+   THUMBNAILS
+========================================== */
+
+.pawzo-rd-thumbnails {
+  display: flex;
+  gap: 8px;
+
+  overflow-x: auto;
+
+  padding: 9px 2px 4px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #d9ccf8 transparent;
+}
+
+.pawzo-rd-thumb-wrap {
+  position: relative;
+  flex-shrink: 0;
+  padding: 3px;
+}
+
+.pawzo-rd-thumb {
+  display: block;
+  overflow: hidden;
+
+  width: 49px;
+  height: 49px;
+
+  border: 2px solid transparent;
+  border-radius: 9px;
+
+  opacity: 0.78;
+}
+
+.pawzo-rd-thumb.is-active {
+  border-color: #714ce8;
+  opacity: 1;
+}
+
+.pawzo-rd-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pawzo-rd-thumb-delete {
+  position: absolute;
+  top: 0;
+  right: -2px;
+
+  display: grid;
+  place-items: center;
+
+  width: 22px;
+  height: 22px;
+
+  border: 1px solid #ffe1e7;
+  border-radius: 50%;
+
+  background: white;
+  color: #e11d48;
+
+  box-shadow:
+    0 2px 7px rgba(0, 0, 0, 0.13);
+}
+
+.pawzo-rd-thumb-delete:hover {
+  background: #fff0f3;
+}
+
+.pawzo-rd-thumb-delete:disabled {
+  opacity: 0.5;
+}
+
+.pawzo-rd-photo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 9px;
+}
+
+.pawzo-rd-photo-actions small {
+  color: #898198;
+  font-size: 10px;
+}
+
+.pawzo-rd-no-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 200px;
+
+  border-radius: 12px;
+  background: #f8f5fd;
+
+  color: #867c9c;
+}
+
+/* ==========================================
+   DETAILS FIELDS
+========================================== */
+
+.pawzo-rd-detail-fields {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 8px;
+}
+
+.pawzo-rd-field {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  min-width: 0;
+  padding: 9px 8px;
+
+  border: 1px solid #f0eafb;
+  border-radius: 11px;
+
+  background: #faf8ff;
+}
+
+.pawzo-rd-field-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 26px;
+  height: 26px;
+
+  border-radius: 8px;
+
+  color: #7654dc;
+  background: #eee8ff;
+}
+
+.pawzo-rd-field-text {
+  min-width: 0;
+}
+
+.pawzo-rd-field dt {
+  color: #807b96;
+  font-size: 10px;
+}
+
+.pawzo-rd-field dd {
+  color: #211947;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.pawzo-rd-text-block {
+  min-width: 0;
+
+  margin-top: 11px;
+  padding-top: 10px;
+
+  border-top: 1px solid #eee7fa;
+}
+
+.pawzo-rd-text-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  margin-bottom: 7px;
+
+  color: #493085;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.pawzo-rd-text-block p {
+  max-height: 78px;
+  overflow: auto;
+
+  padding: 9px 10px;
+
+  border: 1px solid #eee7f8;
+  border-radius: 10px;
+
+  background: #f8f5ff;
+  color: #5d5673;
+
+  font-size: 11px;
+  line-height: 1.5;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+
+  scrollbar-width: thin;
+}
+
+/* ==========================================
+   REPORT INFORMATION
+========================================== */
+
+.pawzo-rd-status-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 5px 0 9px;
+  margin-bottom: 6px;
+
+  border-bottom: 1px solid #eee8f9;
+
+  color: #7a748e;
+  font-size: 11px;
+}
+
+.pawzo-rd-meta {
+  display: grid;
+  grid-template-columns:
+    16px 65px minmax(0, 1fr);
+
+  align-items: start;
+  gap: 6px;
+
+  padding: 6px 0;
+
+  color: #756f89;
+  font-size: 11px;
+}
+
+.pawzo-rd-meta svg {
+  color: #7150db;
+}
+
+.pawzo-rd-meta strong {
+  color: #241c4b;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  overflow-wrap: anywhere;
+}
+
+.pawzo-rd-status-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-top: 8px;
+  padding-top: 10px;
+
+  border-top: 1px solid #eee8f9;
+}
+
+/* ==========================================
+   CONTACT - ABOVE MAP
+========================================== */
+
+.pawzo-rd-contact-name {
+  font-size: 13px;
+  font-weight: 750;
+
+  overflow-wrap: anywhere;
+}
+
+.pawzo-rd-contact-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+
+  margin-top: 9px;
+}
+
+.pawzo-rd-contact-actions > * {
+  min-width: 0;
+  font-size: 11px;
+}
+
+/* ==========================================
+   MAP - BELOW CONTACT
+========================================== */
+
+.pawzo-rd-map-card {
+  overflow: hidden;
+}
+
+.pawzo-rd-map-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 13px;
+
+  border-bottom: 1px solid #eee7f8;
+
+  color: #6a46db;
+}
+
+.pawzo-rd-map {
+  width: 100%;
+  height: 140px;
+  z-index: 0;
+}
+
+.pawzo-rd-map-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  padding: 8px 11px;
+
+  color: #7b748d;
+  font-size: 10px;
+}
+
+.pawzo-rd-map-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  color: #6240d8;
+  font-weight: 700;
+}
+
+.pawzo-rd-map-footer a:hover {
+  text-decoration: underline;
+}
+
+.pawzo-rd-no-location {
+  padding: 20px 12px;
+
+  color: #817990;
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ==========================================
+   SMART MATCHES
+========================================== */
+
+.pawzo-rd-matches {
+  min-width: 0;
+}
+
+.pawzo-rd-matches > * {
+  min-width: 0;
+}
+
+/* ==========================================
+   NEARBY LINK AND OWNER BADGE
+========================================== */
+
+.pawzo-rd-nearby {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  padding: 8px 10px;
+
+  border: 1px solid #e8e0fa;
+  border-radius: 10px;
+
+  background: #f8f5ff;
+  color: #6845db;
+
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.pawzo-rd-nearby:hover {
+  background: #efe9ff;
+}
+
+.pawzo-rd-owner {
+  display: flex;
+  justify-content: center;
+}
+
+/* ==========================================
+   FULL PHOTO PREVIEW
+========================================== */
+
+.pawzo-rd-preview img {
+  display: block;
+  width: 100%;
+
+  max-height: 65vh;
+
+  border-radius: 12px;
+
+  background: #f6f2fc;
+  object-fit: contain;
+}
+
+.pawzo-rd-preview-nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 12px;
+}
+
+/* ==========================================
+   SHORT DESKTOP SCREENS
+========================================== */
+
+@media (min-width: 1200px) and (max-height: 800px) {
+  .pawzo-rd-main-photo {
+    height: 195px;
+  }
+
+  .pawzo-rd-thumbnails {
+    padding-top: 6px;
+  }
+
+  .pawzo-rd-thumb {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pawzo-rd-map {
+    height: 105px;
+  }
+
+  .pawzo-rd-layout,
+  .pawzo-rd-column {
+    gap: 9px;
+  }
+
+  .pawzo-rd-text-block p {
+    max-height: 64px;
+  }
+}
+
+/* ==========================================
+   SMALL DESKTOP AND TABLET
+========================================== */
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .pawzo-rd-layout {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .pawzo-rd-right-column {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .pawzo-rd-status-card {
+    grid-column: 1;
+  }
+
+  .pawzo-rd-contact-card {
+    grid-column: 2;
+  }
+
+  .pawzo-rd-map-card {
+    grid-column: 2;
+  }
+
+  .pawzo-rd-nearby,
+  .pawzo-rd-owner {
+    grid-column: 1 / -1;
+  }
+
+  .pawzo-rd-main-photo {
+    height: 260px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 767px) {
+  .pawzo-rd-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pawzo-rd-heading-actions {
+    justify-content: flex-start;
+  }
+
+  .pawzo-rd-layout {
+    grid-template-columns: 1fr;
+    gap: 13px;
+  }
+
+  .pawzo-rd-column {
+    gap: 13px;
+  }
+
+  .pawzo-rd-card {
+    border-radius: 17px !important;
+  }
+
+  .pawzo-rd-main-photo {
+    height: 275px;
+  }
+
+  .pawzo-rd-contact-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .pawzo-rd-map {
+    height: 210px;
+  }
+
+  .pawzo-rd-text-block p {
+    max-height: 140px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+.pawzo-rd-page button:focus-visible,
+.pawzo-rd-page a:focus-visible {
+  outline: 2px solid #6945e8;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pawzo-rd-page *,
+  .pawzo-rd-page *::before,
+  .pawzo-rd-page *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
