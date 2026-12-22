@@ -1,0 +1,1096 @@
+
+/* ==========================================
+   PAWZO PROFILE & SECURITY
+   Premium Lavender UI
+   Developed by Veroa
+========================================== */
+
+/* ==========================================
+   MAIN PAGE
+========================================== */
+
+.pawzo-profile-page {
+  --profile-purple: #6844e8;
+  --profile-purple-dark: #5232c5;
+  --profile-text: #19153e;
+  --profile-muted: #74758e;
+  --profile-border: #e6dcfb;
+
+  width: 100%;
+  max-width: 1600px;
+  min-width: 0;
+  margin: 0 auto;
+
+  color: var(--profile-text);
+}
+
+/* ==========================================
+   PAGE HEADER
+========================================== */
+
+.pawzo-profile-hero {
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  align-items: center;
+
+  min-height: 140px;
+  margin-bottom: 22px;
+  padding: 24px 30px;
+
+  overflow: hidden;
+
+  border: 1px solid #e8ddfb;
+  border-radius: 25px;
+
+  background:
+    linear-gradient(
+      105deg,
+      #f3edff 0%,
+      #f8f5ff 55%,
+      #eae0ff 100%
+    );
+}
+
+.pawzo-profile-hero-content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.pawzo-profile-hero-icon {
+  display: grid;
+  place-items: center;
+
+  width: 73px;
+  height: 73px;
+  flex-shrink: 0;
+
+  border: 1px solid #dac9ff;
+  border-radius: 22px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #fff,
+      #eee5ff
+    );
+
+  color: #653ce5;
+
+  box-shadow:
+    0 7px 15px rgba(89, 56, 175, 0.1);
+}
+
+.pawzo-profile-hero-text h1 {
+  margin: 0;
+
+  color: #19113e;
+  font-size: clamp(25px, 2.6vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.pawzo-profile-hero-text p {
+  margin-top: 8px;
+
+  color: #5e5880;
+  font-size: 14px;
+}
+
+/* Decorative wave */
+
+.pawzo-profile-hero-wave {
+  position: absolute;
+  z-index: 0;
+
+  right: -5%;
+  bottom: -120px;
+
+  width: 55%;
+  height: 220px;
+
+  border-radius: 50% 50% 0 0;
+
+  background: #e4d6ff;
+  opacity: 0.55;
+
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+
+/* Decorative paw prints */
+
+.pawzo-profile-hero-paw {
+  position: absolute;
+  z-index: 1;
+
+  color: #bfa9f6;
+  pointer-events: none;
+}
+
+.pawzo-profile-hero-paw-one {
+  right: 6%;
+  top: 25px;
+
+  width: 62px;
+  height: 62px;
+
+  opacity: 0.6;
+  transform: rotate(-20deg);
+}
+
+.pawzo-profile-hero-paw-two {
+  right: 17%;
+  top: 55px;
+
+  width: 40px;
+  height: 40px;
+
+  opacity: 0.4;
+  transform: rotate(15deg);
+}
+
+.pawzo-profile-hero-sparkle {
+  position: absolute;
+  right: 26%;
+  top: 30px;
+
+  color: #b59af0;
+  opacity: 0.55;
+}
+
+/* ==========================================
+   MAIN GRID
+========================================== */
+
+.pawzo-profile-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(270px, 0.86fr)
+    minmax(0, 2fr);
+
+  gap: 22px;
+  align-items: stretch;
+}
+
+.pawzo-profile-layout > * {
+  min-width: 0;
+}
+
+.pawzo-profile-settings {
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ==========================================
+   MAIN CARDS
+========================================== */
+
+.pawzo-profile-identity-card,
+.pawzo-profile-details-card,
+.pawzo-profile-password-card {
+  min-width: 0;
+
+  border: 1px solid #e4d9fa !important;
+  border-radius: 25px !important;
+
+  background: #fff !important;
+
+  box-shadow:
+    0 6px 17px rgba(74, 47, 135, 0.05),
+    0 14px 28px rgba(74, 47, 135, 0.07) !important;
+}
+
+/* ==========================================
+   PROFILE IDENTITY CARD
+========================================== */
+
+.pawzo-profile-identity-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: 0 !important;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cover image area */
+
+.pawzo-profile-cover {
+  position: relative;
+  height: 178px;
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      #d6c1ff,
+      transparent 45%
+    ),
+    linear-gradient(
+      125deg,
+      #e3d4ff,
+      #c6a9ff
+    );
+}
+
+.pawzo-profile-cover-wave {
+  position: absolute;
+
+  width: 140%;
+  height: 100px;
+
+  left: -20%;
+  bottom: -55px;
+
+  border-radius: 50% 50% 0 0;
+
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(-10deg);
+}
+
+.pawzo-profile-cover-paw {
+  position: absolute;
+
+  top: 27px;
+  left: 25px;
+
+  width: 65px;
+  height: 65px;
+
+  color: #ab8ce9;
+  opacity: 0.5;
+
+  transform: rotate(-18deg);
+}
+
+/* ==========================================
+   IDENTITY CONTENT
+========================================== */
+
+.pawzo-profile-identity-content {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 0 25px 28px;
+
+  text-align: center;
+}
+
+/* ==========================================
+   AVATAR
+========================================== */
+
+.pawzo-profile-avatar-area {
+  position: relative;
+  z-index: 2;
+
+  width: max-content;
+  margin-top: -92px;
+}
+
+.pawzo-profile-avatar-frame {
+  display: grid;
+  place-items: center;
+
+  width: 165px;
+  height: 165px;
+
+  overflow: hidden;
+
+  border: 6px solid #fff;
+  border-radius: 50%;
+
+  background: #eee8fb;
+
+  box-shadow:
+    0 8px 22px rgba(58, 34, 123, 0.18);
+}
+
+/* Support existing Avatar component */
+
+.pawzo-profile-avatar-frame > * {
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 50% !important;
+}
+
+.pawzo-profile-avatar-frame img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Camera button */
+
+.pawzo-profile-camera-button {
+  position: absolute;
+
+  right: 0;
+  bottom: 9px;
+
+  display: grid;
+  place-items: center;
+
+  width: 48px;
+  height: 48px;
+
+  border: 4px solid #fff;
+  border-radius: 50%;
+
+  color: white;
+  background:
+    linear-gradient(
+      135deg,
+      #8a5bff,
+      #6236df
+    );
+
+  box-shadow:
+    0 6px 14px rgba(91, 51, 190, 0.27);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.pawzo-profile-camera-button:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+.pawzo-profile-camera-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   USER DETAILS
+========================================== */
+
+.pawzo-profile-user-info {
+  width: 100%;
+  margin-top: 14px;
+}
+
+.pawzo-profile-user-info h2 {
+  margin: 0;
+
+  color: #1d1645;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.pawzo-profile-user-email {
+  margin-top: 6px;
+
+  color: #777a98;
+  font-size: 13px;
+
+  overflow-wrap: anywhere;
+}
+
+.pawzo-profile-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 9px;
+  margin-top: 16px;
+}
+
+/* ==========================================
+   MEMBER SINCE
+========================================== */
+
+.pawzo-profile-member-card {
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+  width: 100%;
+
+  margin-top: 28px;
+  padding: 16px 18px;
+
+  border: 1px solid #eee7ff;
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      105deg,
+      #f3edff,
+      #f0e9ff
+    );
+
+  text-align: left;
+}
+
+.pawzo-profile-member-icon {
+  display: grid;
+  place-items: center;
+
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: #e8dcff;
+  color: #7245e8;
+}
+
+.pawzo-profile-member-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.pawzo-profile-member-info span {
+  color: #656183;
+  font-size: 12px;
+}
+
+.pawzo-profile-member-info strong {
+  color: #201947;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   REMOVE PHOTO BUTTON
+========================================== */
+
+.pawzo-profile-remove-area {
+  display: flex;
+  justify-content: center;
+
+  width: 100%;
+  margin-top: 22px;
+}
+
+/* ==========================================
+   PERSONAL DETAILS + PASSWORD CARDS
+========================================== */
+
+.pawzo-profile-details-card,
+.pawzo-profile-password-card {
+  padding: 26px !important;
+}
+
+/* ==========================================
+   SECTION HEADERS
+========================================== */
+
+.pawzo-profile-section-header {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+  margin-bottom: 25px;
+}
+
+.pawzo-profile-section-icon {
+  display: grid;
+  place-items: center;
+
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+
+  border-radius: 17px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f0e8ff,
+      #e2d3ff
+    );
+
+  color: #6e42e7;
+}
+
+.pawzo-profile-section-title h2 {
+  margin: 0;
+
+  color: #1b153f;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.pawzo-profile-section-title p {
+  margin-top: 5px;
+
+  color: #666683;
+  font-size: 13px;
+}
+
+/* ==========================================
+   FORMS
+========================================== */
+
+.pawzo-profile-details-form,
+.pawzo-profile-password-form {
+  min-width: 0;
+}
+
+/* Personal details */
+
+.pawzo-profile-details-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+.pawzo-profile-input-row {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap: 18px;
+}
+
+.pawzo-profile-input-row > * {
+  min-width: 0;
+}
+
+/* ==========================================
+   PASSWORD SECTION
+========================================== */
+
+.pawzo-profile-password-inputs {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+}
+
+.pawzo-profile-password-inputs > * {
+  min-width: 0;
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.pawzo-profile-form-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 8px;
+}
+
+/* ==========================================
+   INPUTS
+========================================== */
+
+.pawzo-profile-page input {
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pawzo-profile-page input:focus {
+  border-color: #9875f5;
+}
+
+.pawzo-profile-page button:focus-visible {
+  outline: 2px solid #7250eb;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   SMALL DESKTOP
+========================================== */
+
+@media (min-width: 1024px) and (max-width: 1250px) {
+  .pawzo-profile-layout {
+    grid-template-columns:
+      minmax(250px, 0.9fr)
+      minmax(0, 1.8fr);
+
+    gap: 17px;
+  }
+
+  .pawzo-profile-details-card,
+  .pawzo-profile-password-card {
+    padding: 22px !important;
+  }
+
+  .pawzo-profile-password-inputs {
+    gap: 10px;
+  }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1023px) {
+  .pawzo-profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .pawzo-profile-password-inputs {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 640px) {
+  .pawzo-profile-hero {
+    min-height: 110px;
+
+    padding: 18px 16px;
+    margin-bottom: 16px;
+
+    border-radius: 19px;
+  }
+
+  .pawzo-profile-hero-content {
+    gap: 12px;
+  }
+
+  .pawzo-profile-hero-icon {
+    width: 51px;
+    height: 51px;
+
+    border-radius: 16px;
+  }
+
+  .pawzo-profile-hero-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .pawzo-profile-hero-text h1 {
+    font-size: 23px;
+  }
+
+  .pawzo-profile-hero-text p {
+    font-size: 12px;
+  }
+
+  .pawzo-profile-hero-paw,
+  .pawzo-profile-hero-sparkle {
+    display: none;
+  }
+
+  .pawzo-profile-layout,
+  .pawzo-profile-settings {
+    gap: 15px;
+  }
+
+  .pawzo-profile-identity-card,
+  .pawzo-profile-details-card,
+  .pawzo-profile-password-card {
+    border-radius: 19px !important;
+  }
+
+  .pawzo-profile-cover {
+    height: 140px;
+  }
+
+  .pawzo-profile-avatar-area {
+    margin-top: -75px;
+  }
+
+  .pawzo-profile-avatar-frame {
+    width: 135px;
+    height: 135px;
+  }
+
+  .pawzo-profile-camera-button {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pawzo-profile-details-card,
+  .pawzo-profile-password-card {
+    padding: 18px !important;
+  }
+
+  .pawzo-profile-section-header {
+    margin-bottom: 20px;
+  }
+
+  .pawzo-profile-section-icon {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 14px;
+  }
+
+  .pawzo-profile-section-title h2 {
+    font-size: 18px;
+  }
+
+  .pawzo-profile-input-row,
+  .pawzo-profile-password-inputs {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .pawzo-profile-form-actions > * {
+    width: 100%;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pawzo-profile-page *,
+  .pawzo-profile-page *::before,
+  .pawzo-profile-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================
+   PAWZO PROFILE & SECURITY
+   COMPACT SINGLE-SCREEN DESKTOP LAYOUT
+   Keep all existing functionality
+========================================== */
+
+@media (min-width: 1100px) and (min-height: 650px) {
+
+  /* Main container */
+  .pawzo-profile-page {
+    max-width: 1480px;
+    padding-bottom: 8px;
+  }
+
+  /* ========================================
+     COMPACT HEADER
+  ======================================== */
+
+  .pawzo-profile-hero {
+    min-height: 90px;
+    height: 90px;
+    padding: 12px 24px;
+    margin-bottom: 14px;
+    border-radius: 20px;
+  }
+
+  .pawzo-profile-hero-content {
+    gap: 15px;
+  }
+
+  .pawzo-profile-hero-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+  }
+
+  .pawzo-profile-hero-icon svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .pawzo-profile-hero-text h1 {
+    font-size: 27px;
+    line-height: 1.15;
+  }
+
+  .pawzo-profile-hero-text p {
+    margin-top: 4px;
+    font-size: 13px;
+  }
+
+  /* ========================================
+     TWO-COLUMN LAYOUT
+  ======================================== */
+
+  .pawzo-profile-layout {
+    grid-template-columns:
+      minmax(270px, 0.85fr)
+      minmax(0, 2fr);
+
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .pawzo-profile-settings {
+    gap: 14px;
+  }
+
+  .pawzo-profile-identity-card,
+  .pawzo-profile-details-card,
+  .pawzo-profile-password-card {
+    border-radius: 20px !important;
+  }
+
+  /* ========================================
+     LEFT PROFILE CARD
+  ======================================== */
+
+  .pawzo-profile-cover {
+    height: 106px;
+  }
+
+  .pawzo-profile-cover-paw {
+    width: 48px;
+    height: 48px;
+    top: 13px;
+    left: 18px;
+  }
+
+  .pawzo-profile-identity-content {
+    padding: 0 20px 18px;
+  }
+
+  .pawzo-profile-avatar-area {
+    margin-top: -55px;
+  }
+
+  .pawzo-profile-avatar-frame {
+    width: 112px;
+    height: 112px;
+    border-width: 4px;
+  }
+
+  .pawzo-profile-camera-button {
+    width: 36px;
+    height: 36px;
+    right: -2px;
+    bottom: 3px;
+    border-width: 3px;
+  }
+
+  .pawzo-profile-camera-button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .pawzo-profile-user-info {
+    margin-top: 9px;
+  }
+
+  .pawzo-profile-user-info h2 {
+    font-size: 20px;
+  }
+
+  .pawzo-profile-user-email {
+    margin-top: 3px;
+    font-size: 12px;
+  }
+
+  .pawzo-profile-badges {
+    margin-top: 10px;
+    gap: 7px;
+  }
+
+  /* Membership info */
+
+  .pawzo-profile-member-card {
+    margin-top: 19px;
+    padding: 11px 13px;
+    gap: 10px;
+    border-radius: 13px;
+  }
+
+  .pawzo-profile-member-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .pawzo-profile-member-icon svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .pawzo-profile-member-info span {
+    font-size: 11px;
+  }
+
+  .pawzo-profile-member-info strong {
+    font-size: 13px;
+  }
+
+  .pawzo-profile-remove-area {
+    margin-top: 13px;
+  }
+
+  /* ========================================
+     RIGHT FORM CARDS
+  ======================================== */
+
+  .pawzo-profile-details-card,
+  .pawzo-profile-password-card {
+    padding: 17px 21px !important;
+  }
+
+  /* Section headings */
+
+  .pawzo-profile-section-header {
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .pawzo-profile-section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 13px;
+  }
+
+  .pawzo-profile-section-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .pawzo-profile-section-title h2 {
+    font-size: 18px;
+  }
+
+  .pawzo-profile-section-title p {
+    margin-top: 2px;
+    font-size: 12px;
+  }
+
+  /* ========================================
+     PERSONAL DETAILS FORM
+  ======================================== */
+
+  .pawzo-profile-details-form {
+    gap: 11px;
+  }
+
+  .pawzo-profile-input-row {
+    gap: 13px;
+  }
+
+  /* ========================================
+     PASSWORD FORM
+  ======================================== */
+
+  .pawzo-profile-password-inputs {
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+  }
+
+  /* ========================================
+     INPUTS AND BUTTONS
+  ======================================== */
+
+  .pawzo-profile-page input:not([type="file"]) {
+    min-height: 39px;
+  }
+
+  .pawzo-profile-form-actions {
+    margin-top: 3px;
+  }
+
+  .pawzo-profile-form-actions button {
+    min-height: 38px;
+  }
+}
+
+/* ==========================================
+   EXTRA COMPACT FOR SHORTER DESKTOP SCREENS
+========================================== */
+
+@media (min-width: 1100px) and (max-height: 850px) {
+
+  .pawzo-profile-hero {
+    min-height: 76px;
+    height: 76px;
+    margin-bottom: 11px;
+    padding: 10px 20px;
+  }
+
+  .pawzo-profile-hero-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .pawzo-profile-hero-text h1 {
+    font-size: 24px;
+  }
+
+  .pawzo-profile-layout,
+  .pawzo-profile-settings {
+    gap: 11px;
+  }
+
+  .pawzo-profile-cover {
+    height: 90px;
+  }
+
+  .pawzo-profile-avatar-area {
+    margin-top: -46px;
+  }
+
+  .pawzo-profile-avatar-frame {
+    width: 98px;
+    height: 98px;
+  }
+
+  .pawzo-profile-details-card,
+  .pawzo-profile-password-card {
+    padding: 13px 17px !important;
+  }
+
+  .pawzo-profile-section-header {
+    margin-bottom: 10px;
+  }
+
+  .pawzo-profile-details-form {
+    gap: 8px;
+  }
+
+  .pawzo-profile-member-card {
+    margin-top: 12px;
+  }
+
+  .pawzo-profile-remove-area {
+    margin-top: 9px;
+  }
+}
+
+/* ==========================================
+   SAFETY: ALLOW SCROLL ON SMALL SCREENS
+========================================== */
+
+@media (max-width: 1099px) {
+  .pawzo-profile-page {
+    height: auto;
+    overflow: visible;
+  }
+}
