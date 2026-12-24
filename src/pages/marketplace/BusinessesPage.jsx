@@ -4,7 +4,6 @@ import { Plus, Building2, Pencil, Trash2, FileText, X, Phone, Mail, Globe, MapPi
 import toast from 'react-hot-toast';
 import { PageHeader, Card, Button, StatusBadge, EmptyState, Skeleton, ConfirmDialog, Alert, Input, Badge } from '@/components/ui';
 import { FormModal } from '@/components/forms/FormModal';
-import { VerifiedGate } from '@/components/layout/RouteGuards';
 import { businessService } from '@/services/commerceService';
 import { storageUrl } from '@/services/apiClient';
 import { useApiMutation } from '@/hooks/useApi';
@@ -104,10 +103,11 @@ const initial = (b) => ({
 export default function BusinessesPage() {
   return (
     <>
-      <PageHeader title="My business" description="Get verified to sell products, list pets for sale and publish pet services." />
-      <VerifiedGate>
-        <Businesses />
-      </VerifiedGate>
+      <PageHeader
+        title="My business"
+        description="Get verified to sell products, list pets for sale and publish pet services."
+      />
+      <Businesses />
     </>
   );
 }
