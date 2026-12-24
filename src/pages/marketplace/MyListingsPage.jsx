@@ -61,7 +61,16 @@ export default function MyListingsPage() {
   const [deleting, setDeleting] = useState(null);
 
   const { data: biz } = useQuery({ queryKey: ['businesses'], queryFn: businessService.list });
-  const approved = biz?.my_businesses?.some((b) => b.status === 'approved');
+
+// Products -> 'Pet Product Sellers' | Pet sales -> 'Pet Sellers'
+  const approvedFor = (type) => {
+  const requiredType = type === 'products' ? 'Pet Product Sellers' : 'Pet Sellers';
+  return biz?.my_businesses?.some(
+    (b) => b.status === 'approved' && b.business_type?.name === requiredType
+  );
+};
+
+const approved = approvedFor(tab);
 
   const service = tab === 'products' ? productService : petSaleService;
   const { data, isLoading } = useQuery({ queryKey: [tab === 'products' ? 'products' : 'pet-sales', 'mine', page], queryFn: () => service.list({ mine: 1, page }) });

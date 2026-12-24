@@ -79,67 +79,77 @@ export default function LandingPage() {
     <div ref={pageRef} className="overflow-hidden bg-white">
 
       {/* ========== 01. HERO ========== */}
-      <section className="pawzo-hero relative isolate min-h-[620px] overflow-hidden bg-[#f7f3fb]">
+<section className="pawzo-hero relative isolate min-h-[620px] overflow-hidden bg-[#f7f3fb]">
 
-        <div
-          className="pawzo-hero-photo absolute inset-0 -z-20 bg-cover bg-[position:35%_center] lg:bg-center"
-          style={{
-            backgroundImage: "url('/images/landing/pawzo-hero.png')",
-          }}
-        />
+  {/* Soft background gradient (no photo) */}
+  <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#f9f5fc] via-[#f7f3fb] to-[#f3eeff]" />
 
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#f9f5fc]/95 via-[#f9f5fc]/85 to-[#f9f5fc]/45 lg:from-transparent lg:via-[#f9f5fc]/50 lg:to-[#f9f5fc]/95" />
+  <PawPrint className="pawzo-float pointer-events-none absolute left-[5%] top-20 h-12 w-12 text-primary-300/40" />
+  <Heart className="pawzo-float-delay pointer-events-none absolute right-[8%] top-20 h-9 w-9 text-pink-300/50" />
+  <Sparkles className="pawzo-float pointer-events-none absolute bottom-36 right-[42%] h-8 w-8 text-primary-300/50" />
 
-        <PawPrint className="pawzo-float pointer-events-none absolute left-[5%] top-20 h-12 w-12 text-primary-300/40" />
-        <Heart className="pawzo-float-delay pointer-events-none absolute right-[8%] top-20 h-9 w-9 text-pink-300/50" />
-        <Sparkles className="pawzo-float pointer-events-none absolute bottom-36 right-[42%] h-8 w-8 text-primary-300/50" />
+  <div className="relative mx-auto flex min-h-[620px] max-w-7xl items-center px-4 pb-32 pt-16 sm:px-6 lg:justify-between lg:px-8">
 
-        <div className="relative mx-auto flex min-h-[620px] max-w-7xl items-center px-4 pb-32 pt-16 sm:px-6 lg:justify-end lg:px-8">
+    {/* ===== LEFT: HERO GIF ===== */}
+    <div className="pawzo-hero-gif relative hidden w-full max-w-[520px] items-center justify-center lg:flex">
+      <div className="absolute h-[420px] w-[420px] rounded-full bg-[#f3eeff] blur-3xl opacity-80" />
+      <img
+        src="/images/landing/Pawzo_Hero_Animation.gif"
+        alt="Happy dog and cat"
+        className="relative z-10 w-full h-auto object-contain drop-shadow-xl"
+      />
+      <div className="absolute bottom-6 right-4 z-20 rounded-2xl border border-primary-100 bg-white/95 px-5 py-3 shadow-lg backdrop-blur">
+        <span className="flex items-center gap-2 text-sm font-bold text-primary-600">
+          <PawPrint className="h-4 w-4" />
+          Care for every paw
+        </span>
+      </div>
+    </div>
 
-          <div className="pawzo-hero-content w-full max-w-[565px] rounded-3xl bg-white/60 p-6 backdrop-blur-[3px] sm:p-9 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+    {/* ===== RIGHT: HERO TEXT ===== */}
+    <div className="pawzo-hero-content w-full max-w-[565px] rounded-3xl bg-white/60 p-6 backdrop-blur-[3px] sm:p-9 lg:ml-auto lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
 
-            <Badge tone="primary" className="mb-5">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Verified sellers & services
-            </Badge>
+      <Badge tone="primary" className="mb-5">
+        <ShieldCheck className="h-3.5 w-3.5" />
+        Verified sellers & services
+      </Badge>
 
-            <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-[56px]">
-              The calm, organised home for{' '}
-              <span className="text-primary-600">every paw</span>.
-            </h1>
+      <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-[56px]">
+        The calm, organised home for{' '}
+        <span className="text-primary-600">every paw</span>.
+      </h1>
 
-            <p className="mt-5 max-w-xl text-lg text-slate-600">
-              Keep health records, get reminders, find lost pets faster and book trusted care — all in one place built for pet parents.
-            </p>
+      <p className="mt-5 max-w-xl text-lg text-slate-600">
+        Keep health records, get reminders, find lost pets faster and book trusted care — all in one place built for pet parents.
+      </p>
 
-            {/* Existing Buttons */}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button as={Link} to="/register" size="lg" iconRight={ArrowRight}>
-                Get started free
-              </Button>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <Button as={Link} to="/register" size="lg" iconRight={ArrowRight}>
+          Get started free
+        </Button>
 
-              <Button as={Link} to="/marketplace/products" size="lg" variant="secondary">
-                Browse marketplace
-              </Button>
-            </div>
+        <Button as={Link} to="/marketplace/products" size="lg" variant="secondary">
+          Browse marketplace
+        </Button>
+      </div>
 
-          </div>
-        </div>
+    </div>
+  </div>
 
-        {/* Bottom Wave */}
-        <svg
-          className="pointer-events-none absolute bottom-[-1px] left-0 h-[90px] w-full sm:h-[125px]"
-          viewBox="0 0 1440 150"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-        >
-          <path
-            fill="#ffffff"
-            d="M0,65 C230,145 395,145 650,82 C940,0 1140,28 1440,72 L1440,150 L0,150 Z"
-          />
-        </svg>
+  {/* Bottom Wave */}
+  <svg
+    className="pointer-events-none absolute bottom-[-1px] left-0 h-[90px] w-full sm:h-[125px]"
+    viewBox="0 0 1440 150"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <path
+      fill="#ffffff"
+      d="M0,65 C230,145 395,145 650,82 C940,0 1140,28 1440,72 L1440,150 L0,150 Z"
+    />
+  </svg>
 
-      </section>
+</section>
 
       {/* ========== 02. WELCOME ========== */}
       <section className="relative bg-white px-4 py-20 sm:px-6 lg:px-8">
