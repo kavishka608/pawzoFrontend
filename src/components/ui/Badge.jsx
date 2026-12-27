@@ -1,5 +1,6 @@
 import { cn } from './cn';
 import { titleCase } from '@/utils/format';
+import { useTranslation } from 'react-i18next';
 
 const tones = {
   gray: 'bg-slate-100 text-slate-700 ring-slate-200',
@@ -34,11 +35,12 @@ const STATUS_TONES = {
 
 /** Colour-coded pill for any backend status string. */
 export function StatusBadge({ status, label, className }) {
+  const { t } = useTranslation();
   if (status === null || status === undefined || status === '') return <span className="text-slate-400">—</span>;
   const key = String(status).toLowerCase();
   return (
     <Badge tone={STATUS_TONES[key] || 'gray'} dot className={className}>
-      {label || titleCase(key)}
+      {label || t(`status.${key}`, { defaultValue: titleCase(key) })}
     </Badge>
   );
 }

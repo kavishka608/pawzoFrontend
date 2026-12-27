@@ -10,7 +10,12 @@ export default defineConfig(({ mode }) => {
 
   return {
     plugins: [react()],
-    test: { environment: 'jsdom', setupFiles: './src/test/setup.js', clearMocks: true },
+    test: {
+      environment: 'jsdom',
+      setupFiles: './src/test/setup.js',
+      clearMocks: true,
+      include: ['src/**/*.{test,spec}.{js,jsx,ts,tsx}'],
+    },
     resolve: {
       alias: { '@': path.resolve(__dirname, 'src') },
     },

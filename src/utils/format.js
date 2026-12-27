@@ -36,7 +36,7 @@ export function formatDateTime(value) {
 export function timeAgo(value) {
   if (!value) return '';
   const diff = (Date.now() - new Date(value).getTime()) / 1000;
-  if (diff < 60) return 'just now';
+  if (diff < 60) return new Intl.RelativeTimeFormat(activeLocale(), { numeric: 'auto' }).format(0, 'second');
   const units = [
     ['year', 31536000],
     ['month', 2592000],
@@ -47,9 +47,9 @@ export function timeAgo(value) {
   ];
   for (const [unit, secs] of units) {
     const n = Math.floor(diff / secs);
-    if (n >= 1) return `${n} ${unit}${n > 1 ? 's' : ''} ago`;
+    if (n >= 1) return new Intl.RelativeTimeFormat(activeLocale(), { numeric: 'auto' }).format(-n, unit);
   }
-  return 'just now';
+  return new Intl.RelativeTimeFormat(activeLocale(), { numeric: 'auto' }).format(0, 'second');
 }
 
 export function formatMoney(amount, currency = 'LKR') {

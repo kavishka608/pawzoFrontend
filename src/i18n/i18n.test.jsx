@@ -3,6 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import i18n, { LANGUAGE_STORAGE_KEY } from './index';
 import { LanguageSwitcher } from '@/components/layout/LanguageSwitcher';
 import { api } from '@/services/apiClient';
+import { StatusBadge } from '@/components/ui/Badge';
 import en from './locales/en.json';
 import si from './locales/si.json';
 import ta from './locales/ta.json';
@@ -53,5 +54,14 @@ describe('language support', () => {
       },
     });
     expect(requestConfig.headers['X-Locale']).toBe('si');
+  });
+
+  it('translates a backend status for display without changing its source value', async () => {
+    const status = 'open';
+    const view = render(<StatusBadge status={status} />);
+    expect(view.container).toHaveTextContent('Open');
+    await i18n.changeLanguage('ta');
+    expect(view.container).toHaveTextContent('திறந்தது');
+    expect(status).toBe('open');
   });
 });

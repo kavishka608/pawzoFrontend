@@ -7,21 +7,16 @@ import { getErrorMessage } from '@/services/apiClient';
 import { useForm } from '@/hooks/useForm';
 import { AuthHeading } from './AuthHeading';
 import { OtpInput } from './OtpInput';
-
-const fields = [
-  { name: 'email', label: 'Email', type: 'email', required: true },
-  { name: 'code', label: 'Code', required: true, pattern: /^\d{6}$/, patternMessage: 'Enter the 6-digit code.' },
-  {
-    name: 'password',
-    label: 'New password',
-    required: true,
-    minLength: 8,
-    validate: (v) => (!/[A-Za-z]/.test(v) || !/[0-9]/.test(v) ? 'Password must contain letters and numbers.' : undefined),
-  },
-  { name: 'password_confirmation', label: 'Confirm password', required: true, match: 'password', matchMessage: 'Passwords do not match.' },
-];
+import { useTranslation } from 'react-i18next';
 
 export default function ResetPasswordPage() {
+  const { t } = useTranslation();
+  const fields = [
+    { name: 'email', label: t('auth.email'), type: 'email', required: true },
+    { name: 'code', label: t('auth.code'), required: true, pattern: /^\d{6}$/, patternMessage: t('auth.codeInvalid') },
+    { name: 'password', label: t('auth.newPassword'), required: true, minLength: 8, validate: (v) => (!/[A-Za-z]/.test(v) || !/[0-9]/.test(v) ? t('auth.passwordRule') : undefined) },
+    { name: 'password_confirmation', label: t('auth.confirmPassword'), required: true, match: 'password', matchMessage: t('auth.passwordMismatch') },
+  ];
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const form = useForm({ email: params.get('email') || '', code: '', password: '', password_confirmation: '' });
@@ -35,7 +30,7 @@ export default function ResetPasswordPage() {
     setLoading(true);
     try {
       const res = await authService.resetPassword(form.values);
-      toast.success(res.message || 'Password reset. Please sign in.');
+      toast.success(res.message || t('auth.passwordReset'));
       navigate(`/login?email=${encodeURIComponent(form.values.email)}`);
     } catch (err) {
       if (err?.response?.status === 422) form.setServerErrors(err);
@@ -47,23 +42,23 @@ export default function ResetPasswordPage() {
 
   return (
     <>
-      <AuthHeading title="Set a new password" subtitle="Enter the code from your email and choose a new password." />
+      <AuthHeading title={t('auth.resetTitle')} subtitle={t('auth.resetSubtitle')} />
       {error && <Alert tone="error" className="mb-5">{error}</Alert>}
       <form onSubmit={submit} noValidate className="space-y-5">
-        <Input label="Email" type="email" {...form.bind('email')} />
+        <Input label={t('auth.email')} type="email" {...form.bind('email')} />
         <div>
-          <p className="mb-1.5 text-sm font-medium text-slate-700">Reset code</p>
+          <p className="mb-1.5 text-sm font-medium text-slate-700">{t('auth.resetCode')}</p>
           <OtpInput value={form.values.code} onChange={(v) => form.setValue('code', v)} error={form.errors.code} />
         </div>
-        <Input label="New password" type="password" autoComplete="new-password" hint="Min 8 characters, letters and numbers." {...form.bind('password')} />
-        <Input label="Confirm password" type="password" autoComplete="new-password" {...form.bind('password_confirmation')} />
+        <Input label={t('auth.newPassword')} type="password" autoComplete="new-password" hint={t('auth.minPassword')} {...form.bind('password')} />
+        <Input label={t('auth.confirmPassword')} type="password" autoComplete="new-password" {...form.bind('password_confirmation')} />
         <Button type="submit" size="lg" className="w-full" loading={loading}>
-          Reset password
+          {t('auth.resetPassword')}
         </Button>
       </form>
       <p className="mt-8 text-center text-sm">
         <Link to="/login" className="font-semibold text-primary-600 hover:text-primary-700">
-          Back to sign in
+          {t('auth.backSignIn')}
         </Link>
       </p>
     </>
