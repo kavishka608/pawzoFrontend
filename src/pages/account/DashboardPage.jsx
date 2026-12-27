@@ -291,7 +291,7 @@ export default function DashboardPage() {
             </h1>
 
             <p>
-              Here's what's happening with your pets today.
+              Here&apos;s what&apos;s happening with your pets today.
             </p>
 
           </div>
