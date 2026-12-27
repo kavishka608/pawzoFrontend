@@ -13,12 +13,14 @@ import { Logo } from './Logo';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { notificationService } from '@/services/communityService';
+import { useTranslation } from 'react-i18next';
 
 // ==========================================
 // SIDEBAR NAVIGATION ITEMS
 // ==========================================
 
 function NavItems({ sections, onNavigate, collapsed }) {
+  const { t } = useTranslation();
   const { isVerified } = useAuth();
 
   const { data: unread } = useQuery({
@@ -30,7 +32,7 @@ function NavItems({ sections, onNavigate, collapsed }) {
 
   return (
     <nav
-      aria-label="Main navigation"
+      aria-label={t('nav.mainNavigation')}
       className="space-y-0 px-3 py-5"
     >
       {sections.map((sec, sectionIndex) => (
@@ -52,7 +54,7 @@ function NavItems({ sections, onNavigate, collapsed }) {
                 text-[#9199AA]
               "
             >
-              {sec.section}
+              {t(sec.section)}
             </p>
           )}
 
@@ -64,7 +66,7 @@ function NavItems({ sections, onNavigate, collapsed }) {
                   to={item.to}
                   end={item.end}
                   onClick={onNavigate}
-                  title={collapsed ? item.label : undefined}
+                  title={collapsed ? t(item.label) : undefined}
                   className={({ isActive }) =>
                     cn(
                       `
@@ -115,7 +117,7 @@ function NavItems({ sections, onNavigate, collapsed }) {
                       {/* Label */}
                       {!collapsed && (
                         <span className="flex-1 truncate">
-                          {item.label}
+                          {t(item.label)}
                         </span>
                       )}
 
