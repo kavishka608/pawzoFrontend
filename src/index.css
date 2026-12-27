@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -14,6 +16,8 @@
     background: var(--bg);
     color: var(--ink);
   }
+  html[data-locale='si'] body { font-family: 'Noto Sans Sinhala', ui-sans-serif, system-ui, sans-serif; }
+  html[data-locale='ta'] body { font-family: 'Noto Sans Tamil', ui-sans-serif, system-ui, sans-serif; }
   body {
     @apply font-sans;
     -webkit-tap-highlight-color: transparent;

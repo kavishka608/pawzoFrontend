@@ -1,0 +1,38 @@
+{
+  "language": { "label": "භාෂාව", "en": "ඉංග්‍රීසි", "si": "සිංහල", "ta": "දෙමළ" },
+  "nav": {
+    "products": "නිෂ්පාදන", "petsForSale": "විකිණීමට සුරතල් සතුන්", "services": "සුරතල් සේවා", "lostFound": "නැතිවූ සහ හමුවූ",
+    "dashboard": "පාලන පුවරුව", "myPets": "මගේ සුරතල් සතුන්", "pets": "සුරතල් සතුන්", "reminders": "මතක් කිරීම්", "nameGenerator": "නම් යෝජකය",
+    "community": "ප්‍රජාව", "lostPets": "නැතිවූ සුරතල් සතුන්", "foundPets": "හමුවූ සුරතල් සතුන්", "strayReports": "අයාලේ යන සතුන්ගේ වාර්තා", "nearbyMap": "අසල සිතියම",
+    "servicesRentals": "සේවා සහ කුලියට දීම", "bookings": "වෙන්කිරීම්", "rentals": "සුරතල් සතුන් කුලියට දීම", "rentalRequests": "කුලී ඉල්ලීම්",
+    "marketplace": "වෙළඳපොළ", "myBusiness": "මගේ ව්‍යාපාරය", "myListings": "මගේ දැන්වීම්", "orders": "ඇණවුම්",
+    "account": "ගිණුම", "notifications": "දැනුම්දීම්", "myReviews": "මගේ සමාලෝචන", "complaints": "පැමිණිලි", "profileSecurity": "පැතිකඩ සහ ආරක්ෂාව",
+    "overview": "සාරාංශය", "admin": "පරිපාලක", "peoplePets": "පුද්ගලයන් සහ සුරතල් සතුන්", "petProfileReports": "සුරතල් පැතිකඩ වාර්තා",
+    "businessVerification": "ව්‍යාපාර සත්‍යාපනය", "productApproval": "නිෂ්පාදන අනුමැතිය", "petSaleApproval": "සුරතල් අලෙවි අනුමැතිය",
+    "serviceModeration": "සේවා නියාමනය", "bookingsOrders": "වෙන්කිරීම් සහ ඇණවුම්", "smartMatches": "ස්මාර්ට් ගැළපීම්", "reviews": "සමාලෝචන",
+    "chatbotMonitor": "චැට්බොට් නිරීක්ෂණය", "configuration": "සැකසුම්", "categoriesTypes": "කාණ්ඩ සහ වර්ග", "announcements": "නිවේදන",
+    "auditLogs": "විගණන සටහන්", "adminProfile": "පරිපාලක පැතිකඩ", "mainNavigation": "ප්‍රධාන මෙනුව"
+  },
+  "common": {
+    "menu": "මෙනුව", "openMenu": "මෙනුව විවෘත කරන්න", "toggleSidebar": "පැති මෙනුව මාරු කරන්න", "signIn": "පිවිසෙන්න", "signUp": "ලියාපදිංචි වන්න",
+    "createAccount": "ගිණුමක් සාදන්න", "openDashboard": "පාලන පුවරුව විවෘත කරන්න", "adminConsole": "පරිපාලක පුවරුව", "signOut": "ඉවත් වන්න",
+    "cancel": "අවලංගු කරන්න", "saveChanges": "වෙනස්කම් සුරකින්න", "loading": "පූරණය වෙමින්…", "search": "සොයන්න", "languageChanged": "භාෂාව වෙනස් කරන ලදී"
+  },
+  "auth": {
+    "welcomeBack": "නැවත සාදරයෙන් පිළිගනිමු", "loginSubtitle": "ඔබේ සුරතල් සතුන්, වාර්තා සහ දැන්වීම් කළමනාකරණය කිරීමට පිවිසෙන්න.", "email": "විද්‍යුත් තැපෑල", "password": "මුරපදය",
+    "forgotPassword": "මුරපදය අමතකද?", "newToPawzo": "Pawzo වෙත අලුත්ද?", "createAccount": "ගිණුමක් සාදන්න", "togglePassword": "මුරපදය පෙන්වීම මාරු කරන්න",
+    "fullName": "සම්පූර්ණ නම", "phoneOptional": "දුරකථනය (විකල්ප)", "confirmPassword": "මුරපදය තහවුරු කරන්න", "minPassword": "අකුරු සහ ඉලක්කම් සහිත අක්ෂර 8ක් අවමයි.",
+    "passwordRule": "මුරපදයට අකුරු සහ ඉලක්කම් තිබිය යුතුය.", "passwordMismatch": "මුරපද නොගැළපේ.", "registerTitle": "ඔබේ ගිණුම සාදන්න",
+    "registerSubtitle": "විනාඩියකටත් අඩු කාලයක් ගතවේ. තහවුරු කිරීමේ කේතයක් ඔබට විද්‍යුත් තැපෑලෙන් එවන්නෙමු.", "alreadyAccount": "දැනටමත් ගිණුමක් තිබේද?",
+    "registered": "ගිණුම සාදන ලදී! ඉලක්කම් 6ක කේතය සඳහා ඔබේ විද්‍යුත් තැපෑල පරීක්ෂා කරන්න.", "loginWelcome": "නැවත සාදරයෙන් පිළිගනිමු, {{name}}!", "verifyEmail": "පළමුව ඔබේ විද්‍යුත් තැපෑල තහවුරු කරන්න — කේතය නැවත එවිය හැක.",
+    "authTagline": "ඔබේ සුරතලාට අවශ්‍ය සියල්ල එකම සන්සුන් තැනක.", "authDescription": "සෞඛ්‍ය වාර්තා, මතක් කිරීම්, ගැළපීම් සහිත නැතිවූ/හමුවූ වාර්තා, විශ්වාසදායක සේවා සහ තහවුරු කළ වෙළඳපොළක්.",
+    "authFeatureHealth": "එන්නත්, ඖෂධ සහ බෙදාගත හැකි සෞඛ්‍ය QR", "authFeatureLost": "ස්මාර්ට් ගැළපීම් සහිත නැතිවූ/හමුවූ වාර්තා", "authFeatureTrusted": "තහවුරු කළ විකුණුම්කරුවන් සහ සේවා සපයන්නන්"
+  },
+  "public": {
+    "footer": "සෑම සුරතල් පාදයකටම ආදරයෙන්.", "verified": "තහවුරු කළ විකුණුම්කරුවන් සහ සේවා", "heroTitle": "සෑම සුරතල් මිතුරෙකුටම සන්සුන්, පිළිවෙළැති නිවහනක්.",
+    "heroDescription": "සෞඛ්‍ය වාර්තා තබාගන්න, මතක් කිරීම් ලබාගන්න, නැතිවූ සතුන් ඉක්මනින් සොයාගන්න සහ විශ්වාසදායක රැකවරණය වෙන්කරගන්න — සියල්ල එකම තැනක.",
+    "getStarted": "නොමිලේ අරඹන්න", "browseMarketplace": "වෙළඳපොළ බලන්න", "madeFor": "සුරතල් සතුන්ට ආදරය කරන්නන් සඳහා", "welcome": "Pawzo වෙත සාදරයෙන් පිළිගනිමු",
+    "healthRecords": "සෞඛ්‍ය වාර්තා", "smartReminders": "ස්මාර්ට් මතක් කිරීම්", "shareableQr": "බෙදාගත හැකි සෞඛ්‍ය QR", "lostFoundMatching": "නැතිවූ/හමුවූ ගැළපීම්",
+    "trustedServices": "විශ්වාසදායක සේවා", "verifiedMarketplace": "තහවුරු කළ වෙළඳපොළ"
+  }
+}

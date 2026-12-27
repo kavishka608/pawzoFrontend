@@ -23,8 +23,11 @@ import {
 } from '@/components/ui';
 
 import { notificationService } from '@/services/communityService';
+import { useTranslation } from 'react-i18next';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 export function Topbar({ mode = 'user' }) {
+  const { t } = useTranslation();
   const { user, logout, isAdmin, isVerified } = useAuth();
 
   const {
@@ -62,7 +65,7 @@ export function Topbar({ mode = 'user' }) {
       <button
         type="button"
         onClick={() => setMobileNavOpen(true)}
-        aria-label="Open menu"
+        aria-label={t('common.openMenu')}
         className="
           flex h-10 w-10 items-center justify-center
           rounded-xl
@@ -114,11 +117,12 @@ export function Topbar({ mode = 'user' }) {
 
       {mode === 'admin' && (
         <Badge tone="violet">
-          Admin console
+          {t('common.adminConsole')}
         </Badge>
       )}
 
       <div className="flex-1" />
+      <LanguageSwitcher />
 
       {/* ===================================== */}
       {/* NOTIFICATIONS */}
@@ -126,7 +130,7 @@ export function Topbar({ mode = 'user' }) {
 
       <Link
         to="/notifications"
-        aria-label="Notifications"
+        aria-label={t('nav.notifications')}
         className="
           group relative
           flex h-10 w-10
@@ -242,17 +246,17 @@ export function Topbar({ mode = 'user' }) {
 
         items={[
           {
-            label: 'Dashboard',
+            label: t('nav.dashboard'),
             icon: LayoutDashboard,
             onClick: () => navigate('/dashboard'),
           },
           {
-            label: 'Profile & security',
+            label: t('nav.profileSecurity'),
             icon: UserCog,
             onClick: () => navigate('/profile'),
           },
           {
-            label: 'Admin console',
+            label: t('common.adminConsole'),
             icon: ShieldCheck,
             onClick: () => navigate('/admin'),
             hidden: !isAdmin,
@@ -261,7 +265,7 @@ export function Topbar({ mode = 'user' }) {
             divider: true,
           },
           {
-            label: 'Sign out',
+            label: t('common.signOut'),
             icon: LogOut,
             danger: true,
             onClick: async () => {

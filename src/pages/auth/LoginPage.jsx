@@ -8,13 +8,14 @@ import { useForm } from '@/hooks/useForm';
 import { getErrorMessage } from '@/services/apiClient';
 import { AuthHeading } from './AuthHeading';
 import { SocialButtons } from './SocialButtons';
-
-const fields = [
-  { name: 'email', label: 'Email', type: 'email', required: true },
-  { name: 'password', label: 'Password', required: true },
-];
+import { useTranslation } from 'react-i18next';
 
 export default function LoginPage() {
+  const { t } = useTranslation();
+  const fields = [
+    { name: 'email', label: t('auth.email'), type: 'email', required: true },
+    { name: 'password', label: t('auth.password'), required: true },
+  ];
   const { login } = useAuth();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -30,7 +31,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       const user = await login(form.values);
-      toast.success(`Welcome back, ${user.name.split(' ')[0]}!`);
+      toast.success(t('auth.loginWelcome', { name: user.name.split(' ')[0] }));
       const next = params.get('next');
       navigate(next && next.startsWith('/') ? next : user.role === 'admin' ? '/admin' : '/dashboard', { replace: true });
     } catch (err) {
@@ -49,13 +50,13 @@ export default function LoginPage() {
 
   return (
     <>
-      <AuthHeading title="Welcome back" subtitle="Sign in to manage your pets, reports and listings." />
+      <AuthHeading title={t('auth.welcomeBack')} subtitle={t('auth.loginSubtitle')} />
       {error && <Alert tone="error" className="mb-5">{error}</Alert>}
       <form onSubmit={submit} noValidate className="space-y-4">
-        <Input label="Email" type="email" icon={Mail} autoComplete="email" placeholder="you@example.com" {...form.bind('email')} />
+        <Input label={t('auth.email')} type="email" icon={Mail} autoComplete="email" placeholder="you@example.com" {...form.bind('email')} />
         <div className="relative">
           <Input
-            label="Password"
+            label={t('auth.password')}
             type={showPw ? 'text' : 'password'}
             icon={Lock}
             autoComplete="current-password"
@@ -69,18 +70,18 @@ export default function LoginPage() {
         </div>
         <div className="flex justify-end">
           <Link to="/forgot-password" className="text-sm font-semibold text-primary-600 hover:text-primary-700">
-            Forgot password?
+            {t('auth.forgotPassword')}
           </Link>
         </div>
         <Button type="submit" size="lg" className="w-full" loading={loading}>
-          Sign in
+          {t('common.signIn')}
         </Button>
       </form>
       <SocialButtons />
       <p className="mt-8 text-center text-sm text-slate-500">
-        New to Pawzo?{' '}
+        {t('auth.newToPawzo')}{' '}
         <Link to="/register" className="font-semibold text-primary-600 hover:text-primary-700">
-          Create an account
+          {t('auth.createAccount')}
         </Link>
       </p>
     </>

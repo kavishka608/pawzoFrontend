@@ -1,0 +1,38 @@
+{
+  "language": { "label": "Language", "en": "English", "si": "Sinhala", "ta": "Tamil" },
+  "nav": {
+    "products": "Products", "petsForSale": "Pets for sale", "services": "Pet services", "lostFound": "Lost & found",
+    "dashboard": "Dashboard", "myPets": "My pets", "pets": "Pets", "reminders": "Reminders", "nameGenerator": "Name generator",
+    "community": "Community", "lostPets": "Lost pets", "foundPets": "Found pets", "strayReports": "Stray reports", "nearbyMap": "Nearby map",
+    "servicesRentals": "Services & rentals", "bookings": "Bookings", "rentals": "Pet rentals", "rentalRequests": "Rental requests",
+    "marketplace": "Marketplace", "myBusiness": "My business", "myListings": "My listings", "orders": "Orders",
+    "account": "Account", "notifications": "Notifications", "myReviews": "My reviews", "complaints": "Complaints", "profileSecurity": "Profile & security",
+    "overview": "Overview", "admin": "Admin", "peoplePets": "People & pets", "petProfileReports": "Pet profile reports",
+    "businessVerification": "Business verification", "productApproval": "Product approval", "petSaleApproval": "Pet sale approval",
+    "serviceModeration": "Service moderation", "bookingsOrders": "Bookings & orders", "smartMatches": "Smart matches", "reviews": "Reviews",
+    "chatbotMonitor": "Chatbot monitor", "configuration": "Configuration", "categoriesTypes": "Categories & types", "announcements": "Announcements",
+    "auditLogs": "Audit logs", "adminProfile": "Admin profile", "mainNavigation": "Main navigation"
+  },
+  "common": {
+    "menu": "Menu", "openMenu": "Open menu", "toggleSidebar": "Toggle sidebar", "signIn": "Sign in", "signUp": "Sign up",
+    "createAccount": "Create account", "openDashboard": "Open dashboard", "adminConsole": "Admin console", "signOut": "Sign out",
+    "cancel": "Cancel", "saveChanges": "Save changes", "loading": "Loading…", "search": "Search", "languageChanged": "Language changed"
+  },
+  "auth": {
+    "welcomeBack": "Welcome back", "loginSubtitle": "Sign in to manage your pets, reports and listings.", "email": "Email", "password": "Password",
+    "forgotPassword": "Forgot password?", "newToPawzo": "New to Pawzo?", "createAccount": "Create an account", "togglePassword": "Toggle password visibility",
+    "fullName": "Full name", "phoneOptional": "Phone (optional)", "confirmPassword": "Confirm password", "minPassword": "Min 8 characters, letters and numbers.",
+    "passwordRule": "Password must contain letters and numbers.", "passwordMismatch": "Passwords do not match.", "registerTitle": "Create your account",
+    "registerSubtitle": "It takes less than a minute. We'll email you a verification code.", "alreadyAccount": "Already have an account?",
+    "registered": "Account created! Check your email for a 6-digit code.", "loginWelcome": "Welcome back, {{name}}!", "verifyEmail": "Please verify your email first — we can resend the code.",
+    "authTagline": "Everything your pet needs, in one calm place.", "authDescription": "Health records, reminders, lost & found with smart matching, trusted services and a verified marketplace.",
+    "authFeatureHealth": "Vaccinations, medications & shareable health QR", "authFeatureLost": "Lost & found reports with smart matching", "authFeatureTrusted": "Verified sellers and service providers"
+  },
+  "public": {
+    "footer": "Care for every paw.", "verified": "Verified sellers & services", "heroTitle": "The calm, organised home for every paw.",
+    "heroDescription": "Keep health records, get reminders, find lost pets faster and book trusted care — all in one place built for pet parents.",
+    "getStarted": "Get started free", "browseMarketplace": "Browse marketplace", "madeFor": "Made for pet lovers", "welcome": "Welcome to",
+    "healthRecords": "Health records", "smartReminders": "Smart reminders", "shareableQr": "Shareable health QR", "lostFoundMatching": "Lost & found matching",
+    "trustedServices": "Trusted services", "verifiedMarketplace": "Verified marketplace"
+  }
+}

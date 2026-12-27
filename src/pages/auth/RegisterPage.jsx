@@ -8,18 +8,18 @@ import { authService } from '@/services/authService';
 import { getErrorMessage } from '@/services/apiClient';
 import { AuthHeading } from './AuthHeading';
 import { SocialButtons } from './SocialButtons';
-
-const passwordRule = (v) => (!/[A-Za-z]/.test(v) || !/[0-9]/.test(v) ? 'Password must contain letters and numbers.' : undefined);
-
-const fields = [
-  { name: 'name', label: 'Full name', required: true, maxLength: 255, autoComplete: 'name', span: 2 },
-  { name: 'email', label: 'Email', type: 'email', required: true, maxLength: 255, autoComplete: 'email' },
-  { name: 'phone', label: 'Phone (optional)', type: 'tel', maxLength: 20, autoComplete: 'tel' },
-  { name: 'password', label: 'Password', type: 'password', required: true, minLength: 8, validate: passwordRule, hint: 'Min 8 characters, letters and numbers.', autoComplete: 'new-password' },
-  { name: 'password_confirmation', label: 'Confirm password', type: 'password', required: true, match: 'password', matchMessage: 'Passwords do not match.', autoComplete: 'new-password' },
-];
+import { useTranslation } from 'react-i18next';
 
 export default function RegisterPage() {
+  const { t } = useTranslation();
+  const passwordRule = (v) => (!/[A-Za-z]/.test(v) || !/[0-9]/.test(v) ? t('auth.passwordRule') : undefined);
+  const fields = [
+    { name: 'name', label: t('auth.fullName'), required: true, maxLength: 255, autoComplete: 'name', span: 2 },
+    { name: 'email', label: t('auth.email'), type: 'email', required: true, maxLength: 255, autoComplete: 'email' },
+    { name: 'phone', label: t('auth.phoneOptional'), type: 'tel', maxLength: 20, autoComplete: 'tel' },
+    { name: 'password', label: t('auth.password'), type: 'password', required: true, minLength: 8, validate: passwordRule, hint: t('auth.minPassword'), autoComplete: 'new-password' },
+    { name: 'password_confirmation', label: t('auth.confirmPassword'), type: 'password', required: true, match: 'password', matchMessage: t('auth.passwordMismatch'), autoComplete: 'new-password' },
+  ];
   const navigate = useNavigate();
   const form = useForm({ name: '', email: '', phone: '', password: '', password_confirmation: '' });
   const [loading, setLoading] = useState(false);
@@ -32,7 +32,7 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       const res = await authService.register({ ...form.values, phone: form.values.phone || null });
-      toast.success('Account created! Check your email for a 6-digit code.');
+      toast.success(t('auth.registered'));
       navigate(`/verify-email?email=${encodeURIComponent(res.email || form.values.email)}`);
     } catch (err) {
       if (err?.response?.status === 422) form.setServerErrors(err);
@@ -44,19 +44,19 @@ export default function RegisterPage() {
 
   return (
     <>
-      <AuthHeading title="Create your account" subtitle="It takes less than a minute. We'll email you a verification code." />
+      <AuthHeading title={t('auth.registerTitle')} subtitle={t('auth.registerSubtitle')} />
       {error && <Alert tone="error" className="mb-5">{error}</Alert>}
       <form onSubmit={submit} noValidate className="space-y-5">
         <SchemaForm fields={fields} values={form.values} errors={form.errors} setValue={form.setValue} />
         <Button type="submit" size="lg" className="w-full" loading={loading}>
-          Create account
+          {t('common.createAccount')}
         </Button>
       </form>
       <SocialButtons />
       <p className="mt-8 text-center text-sm text-slate-500">
-        Already have an account?{' '}
+        {t('auth.alreadyAccount')}{' '}
         <Link to="/login" className="font-semibold text-primary-600 hover:text-primary-700">
-          Sign in
+          {t('common.signIn')}
         </Link>
       </p>
     </>

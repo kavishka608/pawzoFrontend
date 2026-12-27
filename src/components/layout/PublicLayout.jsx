@@ -8,13 +8,15 @@ import { Button } from '@/components/ui';
 import { useAuth } from '@/context/AuthContext';
 import { ChatWidget } from '@/components/shared/ChatWidget';
 import { cn } from '@/components/ui/cn';
+import { useTranslation } from 'react-i18next';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 // Existing navigation links — unchanged
 const links = [
-  { to: '/marketplace/products', label: 'Products' },
-  { to: '/marketplace/pet-sales', label: 'Pets for sale' },
-  { to: '/services', label: 'Pet services' },
-  { to: '/lost-pets', label: 'Lost & found' },
+  { to: '/marketplace/products', key: 'nav.products' },
+  { to: '/marketplace/pet-sales', key: 'nav.petsForSale' },
+  { to: '/services', key: 'nav.services' },
+  { to: '/lost-pets', key: 'nav.lostFound' },
 ];
 
 /**
@@ -22,6 +24,7 @@ const links = [
  * Premium UI redesign by Veroa
  */
 export function PublicLayout() {
+  const { t } = useTranslation();
   const { isAuthenticated } = useAuth();
   const [open, setOpen] = useState(false);
 
@@ -91,13 +94,14 @@ export function PublicLayout() {
                   )
                 }
               >
-                {l.label}
+                {t(l.key)}
               </NavLink>
             ))}
           </nav>
 
           {/* Desktop Buttons */}
           <div className="ml-auto hidden shrink-0 items-center gap-2 md:flex">
+            <LanguageSwitcher />
 
             {isAuthenticated ? (
               <Button
@@ -111,7 +115,7 @@ export function PublicLayout() {
                   hover:shadow-[0_8px_20px_rgba(98,66,232,0.24)]
                 "
               >
-                Open dashboard
+                {t('common.openDashboard')}
               </Button>
             ) : (
               <>
@@ -126,7 +130,7 @@ export function PublicLayout() {
                     hover:text-[#6242E8]
                   "
                 >
-                  Sign in
+                  {t('common.signIn')}
                 </Button>
 
                 <Button
@@ -140,7 +144,7 @@ export function PublicLayout() {
                     hover:shadow-[0_8px_20px_rgba(98,66,232,0.24)]
                   "
                 >
-                  Create account
+                  {t('common.createAccount')}
                 </Button>
               </>
             )}
@@ -211,10 +215,12 @@ export function PublicLayout() {
                     )
                   }
                 >
-                  {l.label}
+                  {t(l.key)}
                 </NavLink>
               ))}
             </nav>
+
+            <div className="mt-3"><LanguageSwitcher className="w-full justify-center" /></div>
 
             {/* Existing Mobile Buttons */}
             <div className="mt-4 grid grid-cols-2 gap-2">
@@ -226,7 +232,7 @@ export function PublicLayout() {
                   onClick={() => setOpen(false)}
                   className="col-span-2 rounded-xl"
                 >
-                  Open dashboard
+                  {t('common.openDashboard')}
                 </Button>
               ) : (
                 <>
@@ -236,7 +242,7 @@ export function PublicLayout() {
                     variant="secondary"
                     className="rounded-xl"
                   >
-                    Sign in
+                    {t('common.signIn')}
                   </Button>
 
                   <Button
@@ -244,7 +250,7 @@ export function PublicLayout() {
                     to="/register"
                     className="rounded-xl"
                   >
-                    Sign up
+                    {t('common.signUp')}
                   </Button>
                 </>
               )}

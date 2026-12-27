@@ -21,6 +21,7 @@ import { productService, petSaleService } from '@/services/commerceService';
 import { storageUrl } from '@/services/apiClient';
 import { ListingCard } from '@/components/shared/ListingCard';
 import { formatMoney, titleCase } from '@/utils/format';
+import { useTranslation } from 'react-i18next';
 import './LandingPageAnimations.css';
 
 const features = [
@@ -33,6 +34,7 @@ const features = [
 ];
 
 export default function LandingPage() {
+  const { t } = useTranslation();
   const pageRef = useRef(null);
 
   useEffect(() => {
@@ -101,7 +103,7 @@ export default function LandingPage() {
       <div className="absolute bottom-6 right-4 z-20 rounded-2xl border border-primary-100 bg-white/95 px-5 py-3 shadow-lg backdrop-blur">
         <span className="flex items-center gap-2 text-sm font-bold text-primary-600">
           <PawPrint className="h-4 w-4" />
-          Care for every paw
+          {t('public.footer')}
         </span>
       </div>
     </div>
@@ -111,25 +113,24 @@ export default function LandingPage() {
 
       <Badge tone="primary" className="mb-5">
         <ShieldCheck className="h-3.5 w-3.5" />
-        Verified sellers & services
+        {t('public.verified')}
       </Badge>
 
       <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl lg:text-[56px]">
-        The calm, organised home for{' '}
-        <span className="text-primary-600">every paw</span>.
+        {t('public.heroTitle')}
       </h1>
 
       <p className="mt-5 max-w-xl text-lg text-slate-600">
-        Keep health records, get reminders, find lost pets faster and book trusted care — all in one place built for pet parents.
+        {t('public.heroDescription')}
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3">
         <Button as={Link} to="/register" size="lg" iconRight={ArrowRight}>
-          Get started free
+          {t('public.getStarted')}
         </Button>
 
         <Button as={Link} to="/marketplace/products" size="lg" variant="secondary">
-          Browse marketplace
+          {t('public.browseMarketplace')}
         </Button>
       </div>
 
@@ -161,11 +162,11 @@ export default function LandingPage() {
 
           <div className="pawzo-reveal mb-14 text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary-600">
-              Made for pet lovers
+              {t('public.madeFor')}
             </p>
 
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              Welcome to <span className="text-primary-600">Pawzo</span>
+              {t('public.welcome')}
             </h2>
 
             <div className="mx-auto mt-5 h-1 w-16 rounded-full bg-primary-500" />
@@ -207,7 +208,7 @@ export default function LandingPage() {
 
               <p className="mt-6 text-base leading-8 text-slate-600">
                 Pawzo brings pet owners, trusted professionals and animal lovers together in one caring community.
-                From everyday health management to finding lost pets and discovering reliable services, we're here
+                From everyday health management to finding lost pets and discovering reliable services, we&apos;re here
                 to make caring for your best friend simpler.
               </p>
 
@@ -310,7 +311,7 @@ export default function LandingPage() {
             </h2>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-600">
-              Whether you're keeping track of vaccinations, looking for a trusted groomer,
+              Whether you&apos;re keeping track of vaccinations, looking for a trusted groomer,
               shopping for essentials or helping a missing pet find its way home,
               Pawzo brings everything closer together.
             </p>
