@@ -2,6 +2,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 import { authService } from '@/services/authService';
 import { getErrorMessage } from '@/services/apiClient';
+import { useTranslation } from 'react-i18next';
 
 const GoogleIcon = () => (
   <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden>
@@ -19,6 +20,7 @@ const FacebookIcon = () => (
 
 /** Starts the OAuth flow: backend returns a provider URL (with state) to redirect to. */
 export function SocialButtons() {
+  const { t } = useTranslation();
   const [busy, setBusy] = useState(null);
   const go = async (provider) => {
     setBusy(provider);
@@ -26,7 +28,7 @@ export function SocialButtons() {
       const { redirect_url: url } = await authService.socialRedirect(provider);
       window.location.assign(url);
     } catch (err) {
-      toast.error(getErrorMessage(err, 'Social sign-in is not available right now.'));
+      toast.error(getErrorMessage(err, t('auth.socialUnavailable')));
       setBusy(null);
     }
   };
@@ -35,7 +37,7 @@ export function SocialButtons() {
   return (
     <div>
       <div className="my-6 flex items-center gap-3 text-xs font-medium uppercase tracking-wider text-slate-400">
-        <span className="h-px flex-1 bg-slate-200" /> or continue with <span className="h-px flex-1 bg-slate-200" />
+        <span className="h-px flex-1 bg-slate-200" /> {t('auth.continueWith')} <span className="h-px flex-1 bg-slate-200" />
       </div>
       <div className="grid grid-cols-2 gap-3">
         <button className={cls} onClick={() => go('google')} disabled={Boolean(busy)}>

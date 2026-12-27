@@ -46,6 +46,7 @@ import {
 } from '@/utils/format';
 
 import './DashboardPage.css';
+import { useTranslation } from 'react-i18next';
 
 // ==========================================
 // QUICK ACTIONS
@@ -55,7 +56,7 @@ import './DashboardPage.css';
 const quick = [
   {
     to: '/pets',
-    label: 'Add a pet',
+    label: 'dashboard.addPet',
     icon: Plus,
     iconBg: 'bg-[#EEE8FF]',
     iconColor: 'text-[#6242E8]',
@@ -64,7 +65,7 @@ const quick = [
   },
   {
     to: '/lost-pets',
-    label: 'Report lost pet',
+    label: 'dashboard.reportLost',
     icon: SearchX,
     iconBg: 'bg-[#FFE8F1]',
     iconColor: 'text-[#DE3688]',
@@ -73,7 +74,7 @@ const quick = [
   },
   {
     to: '/services',
-    label: 'Find a service',
+    label: 'dashboard.findService',
     icon: Scissors,
     iconBg: 'bg-[#E5FAEE]',
     iconColor: 'text-[#159447]',
@@ -82,7 +83,7 @@ const quick = [
   },
   {
     to: '/marketplace/products',
-    label: 'Shop products',
+    label: 'dashboard.shopProducts',
     icon: Store,
     iconBg: 'bg-[#FFF0E3]',
     iconColor: 'text-[#F47B20]',
@@ -91,7 +92,7 @@ const quick = [
   },
   {
     to: '/pet-names',
-    label: 'Name ideas',
+    label: 'dashboard.nameIdeas',
     icon: Sparkles,
     iconBg: 'bg-[#F3EAFE]',
     iconColor: 'text-[#7847DE]',
@@ -105,6 +106,7 @@ const quick = [
 // ==========================================
 
 function QuickActions() {
+  const { t } = useTranslation();
   return (
     <section className="pawzo-quick relative mt-7 overflow-hidden rounded-[28px] border border-[#e6dcff] bg-[#efe7ff] px-4 pb-5 pt-5 sm:px-6">
 
@@ -130,7 +132,7 @@ function QuickActions() {
           </div>
 
           <h2 className="text-[23px] font-extrabold tracking-tight text-[#19164C] sm:text-[27px]">
-            Quick Actions
+            {t('dashboard.quickActions')}
           </h2>
 
         </div>
@@ -176,7 +178,7 @@ function QuickActions() {
             </span>
 
             <span className="mt-4 text-[15px] font-bold leading-snug text-[#171735] sm:text-base">
-              {q.label}
+              {t(q.label)}
             </span>
 
             <span
@@ -209,6 +211,7 @@ function QuickActions() {
 // ==========================================
 
 export default function DashboardPage() {
+  const { t, i18n } = useTranslation();
   const { user, isVerified } = useAuth();
 
   // Existing API queries
@@ -266,10 +269,10 @@ export default function DashboardPage() {
 
   const greeting =
     hour < 12
-      ? 'Good morning'
+      ? t('dashboard.morning')
       : hour < 18
-        ? 'Good afternoon'
-        : 'Good evening';
+        ? t('dashboard.afternoon')
+        : t('dashboard.evening');
 
   return (
     <div className="pawzo-dashboard">
@@ -286,12 +289,12 @@ export default function DashboardPage() {
             <h1>
               {greeting},{' '}
               <span>
-                {user?.name?.split(' ')[0] || 'there'}
+                {user?.name?.split(' ')[0] || t('dashboard.greetingFallback')}
               </span>
             </h1>
 
             <p>
-              Here&apos;s what&apos;s happening with your pets today.
+              {t('dashboard.todaySummary')}
             </p>
 
           </div>
@@ -317,28 +320,28 @@ export default function DashboardPage() {
         <div className="pawzo-dashboard-stats grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
 
           <StatCard
-            label="Pets"
+            label={t('dashboard.pets')}
             value={pets.data?.length ?? '—'}
             icon={PawPrint}
             tone="primary"
           />
 
           <StatCard
-            label="Upcoming reminders"
+            label={t('dashboard.upcomingReminders')}
             value={reminders.data?.length ?? '—'}
             icon={BellRing}
             tone="blue"
           />
 
           <StatCard
-            label="Overdue"
+            label={t('dashboard.overdue')}
             value={overdue.data?.length ?? '—'}
             icon={CalendarDays}
             tone={overdue.data?.length ? 'red' : 'green'}
           />
 
           <StatCard
-            label="Unread notifications"
+            label={t('dashboard.unreadNotifications')}
             value={isVerified ? unread.data ?? '—' : '—'}
             icon={Bell}
             tone="amber"
@@ -365,14 +368,14 @@ export default function DashboardPage() {
           <Card className="pawzo-panel pawzo-pets-panel min-w-0 lg:col-span-2">
 
             <CardHeader
-              title="Your pets"
+              title={t('dashboard.yourPets')}
               icon={PawPrint}
               action={
                 <Link
                   to="/pets"
                   className="text-sm font-semibold text-primary-600 hover:text-primary-700"
                 >
-                  Manage →
+                  {t('dashboard.manage')}
                 </Link>
               }
             />
@@ -385,7 +388,7 @@ export default function DashboardPage() {
 
               <EmptyState
                 icon={PawPrint}
-                title="No pets yet"
+                title={t('dashboard.noPets')}
                 className="py-8"
                 action={
                   <Button
@@ -394,7 +397,7 @@ export default function DashboardPage() {
                     icon={Plus}
                     size="sm"
                   >
-                    Add a pet
+                    {t('dashboard.addPet')}
                   </Button>
                 }
               />
@@ -483,14 +486,14 @@ export default function DashboardPage() {
           <Card className="pawzo-panel pawzo-reminders-panel min-w-0">
 
             <CardHeader
-              title="Coming up"
+              title={t('dashboard.comingUp')}
               icon={BellRing}
               action={
                 <Link
                   to="/reminders"
                   className="text-sm font-semibold text-primary-600 hover:text-primary-700"
                 >
-                  All →
+                  {t('dashboard.all')}
                 </Link>
               }
             />
@@ -517,7 +520,7 @@ export default function DashboardPage() {
                 </div>
 
                 <p className="text-sm text-slate-500">
-                  Nothing due. 🎉
+                  {t('dashboard.nothingDue')}
                 </p>
 
               </div>
@@ -550,14 +553,14 @@ export default function DashboardPage() {
                     >
                       <span>
                         {new Date(r.due_date).toLocaleDateString(
-                          undefined,
+                          i18n.resolvedLanguage === 'si' ? 'si-LK' : i18n.resolvedLanguage === 'ta' ? 'ta-LK' : 'en-US',
                           { day: '2-digit' }
                         )}
                       </span>
 
                       <span>
                         {new Date(r.due_date).toLocaleDateString(
-                          undefined,
+                          i18n.resolvedLanguage === 'si' ? 'si-LK' : i18n.resolvedLanguage === 'ta' ? 'ta-LK' : 'en-US',
                           { month: 'short' }
                         )}
                       </span>
@@ -592,14 +595,14 @@ export default function DashboardPage() {
           <Card className="pawzo-panel pawzo-notifications-panel min-w-0 lg:col-span-2">
 
             <CardHeader
-              title="Recent notifications"
+              title={t('dashboard.recentNotifications')}
               icon={Bell}
               action={
                 <Link
                   to="/notifications"
                   className="text-sm font-semibold text-primary-600 hover:text-primary-700"
                 >
-                  View all →
+                  {t('dashboard.viewAll')}
                 </Link>
               }
             />
@@ -607,7 +610,7 @@ export default function DashboardPage() {
             {!isVerified ? (
 
               <p className="text-sm text-slate-500">
-                Verify your email to receive notifications.
+                {t('dashboard.verifyForNotifications')}
               </p>
 
             ) : notifications.isLoading ? (
@@ -632,7 +635,7 @@ export default function DashboardPage() {
                 </div>
 
                 <p className="text-sm text-slate-500">
-                  You&apos;re all caught up.
+                  {t('dashboard.caughtUp')}
                 </p>
 
               </div>
@@ -695,20 +698,20 @@ export default function DashboardPage() {
           <Card className="pawzo-panel pawzo-lost-panel min-w-0">
 
             <CardHeader
-              title="My open lost reports"
+              title={t('dashboard.myOpenLostReports')}
               icon={SearchX}
             />
 
             {!isVerified ? (
 
               <p className="text-sm text-slate-500">
-                Verify your email to use lost & found.
+                {t('dashboard.verifyForReports')}
               </p>
 
             ) : !lostItems.length ? (
 
               <p className="text-sm text-slate-500">
-                No open lost pet reports.
+                {t('dashboard.noOpenLost')}
               </p>
 
             ) : (
@@ -750,7 +753,7 @@ export default function DashboardPage() {
                         </p>
 
                         <p className="mt-1 truncate text-xs text-slate-500">
-                          Lost {formatDate(r.lost_at)}
+                          {t('dashboard.lost', { date: formatDate(r.lost_at) })}
                         </p>
 
                       </div>

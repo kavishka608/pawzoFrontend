@@ -58,11 +58,11 @@ export function PublicLayout() {
 
           {/* Desktop Navigation */}
           <nav
-            aria-label="Public navigation"
+            aria-label={t('nav.mainNavigation')}
             className="
               hidden flex-1 items-center
               justify-center gap-1
-              md:flex lg:gap-2
+              min-[1400px]:flex min-[1400px]:gap-2
             "
           >
             {links.map((l) => (
@@ -100,7 +100,7 @@ export function PublicLayout() {
           </nav>
 
           {/* Desktop Buttons */}
-          <div className="ml-auto hidden shrink-0 items-center gap-2 md:flex">
+          <div className="ml-auto hidden shrink-0 items-center gap-2 min-[1400px]:flex">
             <LanguageSwitcher />
 
             {isAuthenticated ? (
@@ -151,11 +151,13 @@ export function PublicLayout() {
 
           </div>
 
+          <LanguageSwitcher compact className="ml-auto shrink-0 min-[1400px]:hidden" />
+
           {/* Mobile Menu Toggle */}
           <button
             type="button"
             className="
-              ml-auto flex h-10 w-10
+              flex h-10 w-10 shrink-0
               items-center justify-center
               rounded-xl
               text-[#6242E8]
@@ -164,7 +166,7 @@ export function PublicLayout() {
               focus-visible:outline-none
               focus-visible:ring-2
               focus-visible:ring-[#7655EB]
-              md:hidden
+              min-[1400px]:hidden
             "
             onClick={() => setOpen((v) => !v)}
             aria-label="Menu"
@@ -189,11 +191,11 @@ export function PublicLayout() {
               border-t border-[#F0ECF8]
               bg-white px-4 pb-5 pt-3
               shadow-[0_12px_24px_rgba(53,34,109,0.08)]
-              md:hidden
+              min-[1400px]:hidden
             "
           >
             <nav
-              aria-label="Mobile public navigation"
+              aria-label={t('nav.mainNavigation')}
               className="space-y-1"
             >
               {links.map((l) => (
@@ -219,8 +221,6 @@ export function PublicLayout() {
                 </NavLink>
               ))}
             </nav>
-
-            <div className="mt-3"><LanguageSwitcher className="w-full justify-center" /></div>
 
             {/* Existing Mobile Buttons */}
             <div className="mt-4 grid grid-cols-2 gap-2">

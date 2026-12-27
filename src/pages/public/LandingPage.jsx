@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -25,12 +25,12 @@ import { useTranslation } from 'react-i18next';
 import './LandingPageAnimations.css';
 
 const features = [
-  { icon: HeartPulse, title: 'Health records', text: 'Vet visits, treatments, medications and documents in one timeline.' },
-  { icon: BellRing, title: 'Smart reminders', text: 'Vaccinations, deworming and dose schedules — never miss a date.' },
-  { icon: QrCode, title: 'Shareable health QR', text: 'Give a vet or sitter exactly the sections you choose, with expiry.' },
-  { icon: SearchX, title: 'Lost & found matching', text: 'Reports are scored against each other by breed, colour, place and photos.' },
-  { icon: Scissors, title: 'Trusted services', text: 'Groomers, vets, boarding and walkers from verified businesses.' },
-  { icon: Store, title: 'Verified marketplace', text: 'Products and pets listed only by admin-approved sellers.' },
+  { icon: HeartPulse, title: 'public.healthRecords', text: 'public.featureHealthText' },
+  { icon: BellRing, title: 'public.smartReminders', text: 'public.featureRemindersText' },
+  { icon: QrCode, title: 'public.shareableQr', text: 'public.featureQrText' },
+  { icon: SearchX, title: 'public.lostFoundMatching', text: 'public.featureMatchingText' },
+  { icon: Scissors, title: 'public.trustedServices', text: 'public.featureServicesText' },
+  { icon: Store, title: 'public.verifiedMarketplace', text: 'public.featureMarketplaceText' },
 ];
 
 export default function LandingPage() {
@@ -81,7 +81,7 @@ export default function LandingPage() {
     <div ref={pageRef} className="overflow-hidden bg-white">
 
       {/* ========== 01. HERO ========== */}
-<section className="pawzo-hero relative isolate min-h-[620px] overflow-hidden bg-[#f7f3fb]">
+<section className="pawzo-hero relative isolate min-h-[480px] overflow-hidden bg-[#f7f3fb] sm:min-h-[540px] lg:min-h-[620px]">
 
   {/* Soft background gradient (no photo) */}
   <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#f9f5fc] via-[#f7f3fb] to-[#f3eeff]" />
@@ -90,14 +90,14 @@ export default function LandingPage() {
   <Heart className="pawzo-float-delay pointer-events-none absolute right-[8%] top-20 h-9 w-9 text-pink-300/50" />
   <Sparkles className="pawzo-float pointer-events-none absolute bottom-36 right-[42%] h-8 w-8 text-primary-300/50" />
 
-  <div className="relative mx-auto flex min-h-[620px] max-w-7xl items-center px-4 pb-32 pt-16 sm:px-6 lg:justify-between lg:px-8">
+  <div className="relative mx-auto flex min-h-[480px] max-w-7xl items-center px-4 pb-24 pt-12 sm:min-h-[540px] sm:px-6 sm:pb-28 sm:pt-14 lg:min-h-[620px] lg:justify-between lg:px-8 lg:pb-32 lg:pt-16">
 
     {/* ===== LEFT: HERO GIF ===== */}
     <div className="pawzo-hero-gif relative hidden w-full max-w-[520px] items-center justify-center lg:flex">
       <div className="absolute h-[420px] w-[420px] rounded-full bg-[#f3eeff] blur-3xl opacity-80" />
       <img
         src="/images/landing/Pawzo_Hero_Animation.gif"
-        alt="Happy dog and cat"
+        alt={t('public.heroImageAlt')}
         className="relative z-10 w-full h-auto object-contain drop-shadow-xl"
       />
       <div className="absolute bottom-6 right-4 z-20 rounded-2xl border border-primary-100 bg-white/95 px-5 py-3 shadow-lg backdrop-blur">
@@ -153,7 +153,7 @@ export default function LandingPage() {
 </section>
 
       {/* ========== 02. WELCOME ========== */}
-      <section className="relative bg-white px-4 py-20 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
 
         <PawPrint className="pointer-events-none absolute right-[8%] top-12 h-10 w-10 text-primary-100" />
         <Heart className="pointer-events-none absolute bottom-12 left-[8%] h-8 w-8 text-pink-100" />
@@ -182,7 +182,7 @@ export default function LandingPage() {
 
               <img
                 src="/images/landing/pawzo-welcome.png"
-                alt="Pet owner spending time with a happy dog"
+                alt={t('public.welcomeImageAlt')}
                 loading="lazy"
                 className="relative aspect-[5/4] w-full rounded-[38%_42%_35%_35%] object-cover shadow-xl shadow-primary-100"
               />
@@ -190,7 +190,7 @@ export default function LandingPage() {
               <div className="absolute -bottom-4 right-4 rounded-2xl border border-primary-100 bg-white px-5 py-3 shadow-lg">
                 <span className="flex items-center gap-2 text-sm font-bold text-primary-600">
                   <PawPrint className="h-4 w-4" />
-                  Care for every paw
+                  {t('public.footer')}
                 </span>
               </div>
             </div>
@@ -199,39 +199,32 @@ export default function LandingPage() {
             <div className="pawzo-reveal pawzo-reveal-right">
 
               <p className="mb-3 text-sm font-bold uppercase tracking-widest text-primary-600">
-                A happier life together
+                {t('public.welcomeTagline')}
               </p>
 
               <h3 className="max-w-xl text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
-                Because every pet deserves a little more love.
+                {t('public.welcomeHeading')}
               </h3>
 
               <p className="mt-6 text-base leading-8 text-slate-600">
-                Pawzo brings pet owners, trusted professionals and animal lovers together in one caring community.
-                From everyday health management to finding lost pets and discovering reliable services, we&apos;re here
-                to make caring for your best friend simpler.
+                {t('public.welcomeParagraphOne')}
               </p>
 
               <p className="mt-4 text-base leading-8 text-slate-600">
-                Spend less time organising pet care and more time making memories with the companions you love.
+                {t('public.welcomeParagraphTwo')}
               </p>
 
               <div className="mt-8 grid gap-4 sm:grid-cols-2">
 
-                {[
-                  'Care and health in one place',
-                  'Smarter lost pet discovery',
-                  'Trusted pet care connections',
-                  'A community for pet lovers',
-                ].map((point) => (
+                {['welcomePointCare', 'welcomePointDiscovery', 'welcomePointConnections', 'welcomePointCommunity'].map((pointKey) => (
 
-                  <div key={point} className="flex items-center gap-3">
+                  <div key={pointKey} className="flex items-center gap-3">
                     <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-50 text-primary-600">
                       <Heart className="h-3.5 w-3.5" />
                     </span>
 
                     <span className="text-sm font-semibold text-slate-700">
-                      {point}
+                      {t(`public.${pointKey}`)}
                     </span>
                   </div>
 
@@ -244,7 +237,7 @@ export default function LandingPage() {
       </section>
 
       {/* ========== 03. FEATURES ========== */}
-      <section className="relative overflow-hidden bg-[#f8f7fc] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-[#f8f7fc] px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
 
         <div className="pointer-events-none absolute left-0 top-0 h-56 w-56 rounded-full bg-primary-100/40 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 right-0 h-64 w-64 rounded-full bg-pink-100/40 blur-3xl" />
@@ -256,15 +249,15 @@ export default function LandingPage() {
           <div className="pawzo-reveal mb-12 text-center">
 
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary-600">
-              Everything you need
+              {t('public.featureEyebrow')}
             </p>
 
             <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-              Everything in one dashboard
+              {t('public.featureHeading')}
             </h2>
 
             <p className="mx-auto mt-3 max-w-2xl text-slate-500">
-              Pawzo brings together the tools you usually juggle across apps, notes and group chats.
+              {t('public.featureDescription')}
             </p>
 
           </div>
@@ -281,11 +274,11 @@ export default function LandingPage() {
                 <f.icon className="h-6 w-6 text-primary-600" />
 
                 <p className="mt-4 font-semibold text-slate-900">
-                  {f.title}
+                  {t(f.title)}
                 </p>
 
                 <p className="mt-1.5 text-sm text-slate-500">
-                  {f.text}
+                  {t(f.text)}
                 </p>
               </div>
 
@@ -296,41 +289,39 @@ export default function LandingPage() {
       </section>
 
       {/* ========== 04. PET CARE ========== */}
-      <section className="relative bg-white px-4 py-20 sm:px-6 lg:px-8">
+      <section className="relative bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
 
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-20">
 
           <div className="pawzo-reveal pawzo-reveal-left order-2 lg:order-1">
 
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-primary-600">
-              For every moment
+              {t('public.careEyebrow')}
             </p>
 
             <h2 className="mt-3 max-w-xl text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
-              Their happiness is what makes our world brighter.
+              {t('public.careHeading')}
             </h2>
 
             <p className="mt-6 max-w-xl text-base leading-8 text-slate-600">
-              Whether you&apos;re keeping track of vaccinations, looking for a trusted groomer,
-              shopping for essentials or helping a missing pet find its way home,
-              Pawzo brings everything closer together.
+              {t('public.careDescription')}
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
 
               <div className="flex items-center gap-2 rounded-full bg-primary-50 px-4 py-2 text-sm font-semibold text-primary-700">
                 <HeartPulse className="h-4 w-4" />
-                Healthy pets
+                {t('public.healthyPets')}
               </div>
 
               <div className="flex items-center gap-2 rounded-full bg-pink-50 px-4 py-2 text-sm font-semibold text-pink-700">
                 <Heart className="h-4 w-4" />
-                Happy families
+                {t('public.happyFamilies')}
               </div>
 
               <div className="flex items-center gap-2 rounded-full bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-700">
                 <ShieldCheck className="h-4 w-4" />
-                Trusted care
+                {t('public.trustedCare')}
               </div>
 
             </div>
@@ -343,7 +334,7 @@ export default function LandingPage() {
 
             <img
               src="/images/landing/pawzo-care.png"
-              alt="Veterinarian caring for a pet"
+              alt={t('public.careImageAlt')}
               loading="lazy"
               className="relative aspect-[5/4] w-full rounded-[3rem] object-cover shadow-xl shadow-primary-100"
             />
@@ -360,13 +351,13 @@ export default function LandingPage() {
 
         {[
           {
-            title: 'Latest products',
+            title: t('public.latestProducts'),
             to: '/marketplace/products',
             items: products?.data?.slice(0, 4) || [],
             kind: 'product',
           },
           {
-            title: 'Pets looking for a home',
+            title: t('public.petsLookingHome'),
             to: '/marketplace/pet-sales',
             items: sales?.data?.slice(0, 4) || [],
             kind: 'sale',
@@ -390,7 +381,7 @@ export default function LandingPage() {
                   to={block.to}
                   className="text-sm font-semibold text-primary-600 hover:text-primary-700"
                 >
-                  View all →
+                  {t('public.viewAll')}
                 </Link>
 
               </div>
@@ -425,7 +416,7 @@ export default function LandingPage() {
                         titleCase(item.pet_type),
                         item.age,
                         titleCase(item.gender),
-                      ].filter(Boolean).join(' · ')}
+                      ].filter(Boolean).join(' Â· ')}
                       location={item.city}
                       meta={
                         <p className="text-base font-bold text-slate-900">
@@ -459,11 +450,11 @@ export default function LandingPage() {
 
             <div>
               <h3 className="text-2xl font-bold">
-                Ready when your pet needs you.
+                {t('public.ctaHeading')}
               </h3>
 
               <p className="mt-1 text-slate-300">
-                Create a free account and add your first pet in under a minute.
+                {t('public.ctaDescription')}
               </p>
             </div>
 
@@ -473,7 +464,7 @@ export default function LandingPage() {
               size="lg"
               className="bg-white !text-slate-900 hover:bg-slate-100"
             >
-              Create account
+              {t('common.createAccount')}
             </Button>
 
           </div>
@@ -483,7 +474,7 @@ export default function LandingPage() {
       </section>
 
       <div className="pb-5 text-center text-xs text-slate-400">
-        Made with care by Veroa
+        {t('public.madeBy')}
       </div>
 
     </div>

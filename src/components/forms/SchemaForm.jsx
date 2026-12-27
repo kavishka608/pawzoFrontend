@@ -4,6 +4,7 @@ import { lazy, Suspense } from 'react';
 // Leaflet is heavy — load the map picker only when a form needs it.
 const LocationPicker = lazy(() => import('./LocationPicker').then((m) => ({ default: m.LocationPicker })));
 import { cn } from '@/components/ui/cn';
+import { useUiText } from '@/i18n/useUiText';
 
 /**
  * Renders form controls from a declarative schema so every form in the app
@@ -16,6 +17,7 @@ import { cn } from '@/components/ui/cn';
  * `location` writes to `latitude` / `longitude`.
  */
 export function SchemaForm({ fields, values, errors = {}, setValue, columns = 2, className, disabled }) {
+  const uiText = useUiText();
   return (
     <div className={cn('grid gap-4', columns === 2 && 'sm:grid-cols-2', className)}>
       {fields.map((f, idx) => {
@@ -23,11 +25,11 @@ export function SchemaForm({ fields, values, errors = {}, setValue, columns = 2,
         const span = f.span === 2 || ['textarea', 'files', 'location', 'section'].includes(f.type) ? 'sm:col-span-2' : '';
         const required = typeof f.required === 'function' ? f.required(values) : f.required;
         const common = {
-          label: f.label,
-          hint: f.hint,
+          label: uiText(f.label),
+          hint: uiText(f.hint),
           error: errors[f.name],
           required,
-          placeholder: f.placeholder,
+          placeholder: uiText(f.placeholder),
           disabled: disabled || f.disabled,
         };
         const key = f.name || `f-${idx}`;
@@ -36,8 +38,8 @@ export function SchemaForm({ fields, values, errors = {}, setValue, columns = 2,
           case 'section':
             return (
               <div key={key} className={cn(span, 'pt-2')}>
-                <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">{f.label}</p>
-                {f.hint && <p className="mt-0.5 text-xs text-slate-500">{f.hint}</p>}
+                <p className="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">{uiText(f.label)}</p>
+                {f.hint && <p className="mt-0.5 text-xs text-slate-500">{uiText(f.hint)}</p>}
               </div>
             );
           case 'textarea':
@@ -61,15 +63,15 @@ export function SchemaForm({ fields, values, errors = {}, setValue, columns = 2,
                 value={values[f.name] ?? ''}
                 onChange={(e) => setValue(f.name, e.target.value)}
                 {...common}
-                placeholder={f.placeholder ?? 'Select…'}
+                placeholder={uiText(f.placeholder ?? 'Select…')}
               />
             );
           case 'checkbox':
             return (
               <div key={key} className={cn(span, 'flex items-end pb-2')}>
                 <Checkbox
-                  label={f.label}
-                  description={f.hint}
+                  label={uiText(f.label)}
+                  description={uiText(f.hint)}
                   checked={Boolean(values[f.name])}
                   onChange={(e) => setValue(f.name, e.target.checked)}
                   disabled={common.disabled}
@@ -80,7 +82,7 @@ export function SchemaForm({ fields, values, errors = {}, setValue, columns = 2,
             return (
               <div key={key} className={span}>
                 <FileDropzone
-                  label={f.label}
+                  label={uiText(f.label)}
                   required={required}
                   value={values[f.name] || []}
                   onChange={(files) => setValue(f.name, files)}
@@ -113,7 +115,7 @@ export function SchemaForm({ fields, values, errors = {}, setValue, columns = 2,
             );
           case 'rating':
             return (
-              <FieldShell key={key} label={f.label} required={required} error={errors[f.name]} className={span}>
+                <FieldShell key={key} label={uiText(f.label)} required={required} error={errors[f.name]} className={span}>
                 <StarRating size="lg" value={Number(values[f.name] || 0)} onChange={(n) => setValue(f.name, n)} />
               </FieldShell>
             );

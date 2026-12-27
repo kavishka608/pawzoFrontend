@@ -9,6 +9,8 @@
     "build": "vite build",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "i18n:audit": "node scripts/audit-i18n.mjs",
     "preview": "vite preview",
     "lint": "eslint src --ext .js,.jsx"
   },
@@ -26,6 +28,7 @@
     "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
     "@vitejs/plugin-react": "^4.3.3",

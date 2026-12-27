@@ -3,6 +3,7 @@ import { AlertTriangle } from 'lucide-react';
 import { Modal } from './Modal';
 import { Button } from './Button';
 import { Textarea } from './Field';
+import { useUiText } from '@/i18n/useUiText';
 
 /**
  * Confirmation modal. When `reasonLabel` is set it also collects a required
@@ -21,12 +22,13 @@ export function ConfirmDialog({
   reasonRequired = true,
   reasonPlaceholder,
 }) {
+  const uiText = useUiText();
   const [reason, setReason] = useState('');
   const [error, setError] = useState('');
 
   const handleConfirm = () => {
     if (reasonLabel && reasonRequired && !reason.trim()) {
-      setError('Please provide a reason.');
+      setError(uiText('Please provide a reason.'));
       return;
     }
     onConfirm(reason.trim());
@@ -42,15 +44,15 @@ export function ConfirmDialog({
     <Modal
       open={open}
       onClose={close}
-      title={title}
+      title={uiText(title)}
       size="sm"
       footer={
         <>
           <Button variant="secondary" onClick={close} disabled={loading}>
-            Cancel
+            {uiText('Cancel')}
           </Button>
           <Button variant={tone === 'danger' ? 'danger' : 'primary'} onClick={handleConfirm} loading={loading} data-autofocus>
-            {confirmLabel}
+            {uiText(confirmLabel)}
           </Button>
         </>
       }
@@ -60,14 +62,14 @@ export function ConfirmDialog({
           <AlertTriangle className="h-5 w-5" />
         </span>
         <div className="flex-1 space-y-4">
-          {message && <p className="text-sm leading-relaxed text-slate-600">{message}</p>}
+          {message && <p className="text-sm leading-relaxed text-slate-600">{uiText(message)}</p>}
           {reasonLabel && (
             <Textarea
-              label={reasonLabel}
+              label={uiText(reasonLabel)}
               required={reasonRequired}
               rows={3}
               value={reason}
-              placeholder={reasonPlaceholder}
+              placeholder={uiText(reasonPlaceholder)}
               onChange={(e) => {
                 setReason(e.target.value);
                 setError('');

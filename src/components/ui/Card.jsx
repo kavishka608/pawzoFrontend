@@ -1,4 +1,5 @@
 import { cn } from './cn';
+import { useUiText } from '@/i18n/useUiText';
 
 export function Card({ className, children, padded = true, hover = false, ...props }) {
   return (
@@ -17,6 +18,7 @@ export function Card({ className, children, padded = true, hover = false, ...pro
 }
 
 export function CardHeader({ title, description, action, icon: Icon, className }) {
+  const uiText = useUiText();
   return (
     <div className={cn('mb-5 flex flex-wrap items-start justify-between gap-3', className)}>
       <div className="flex items-start gap-3">
@@ -26,8 +28,8 @@ export function CardHeader({ title, description, action, icon: Icon, className }
           </span>
         )}
         <div>
-          <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-          {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
+          <h3 className="text-base font-semibold text-slate-900">{uiText(title)}</h3>
+          {description && <p className="mt-0.5 text-sm text-slate-500">{uiText(description)}</p>}
         </div>
       </div>
       {action}

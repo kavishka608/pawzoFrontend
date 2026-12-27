@@ -3,12 +3,14 @@ import { Modal, Button, Alert } from '@/components/ui';
 import { SchemaForm } from './SchemaForm';
 import { useForm } from '@/hooks/useForm';
 import { getErrorMessage } from '@/services/apiClient';
+import { useUiText } from '@/i18n/useUiText';
 
 /**
  * Modal + SchemaForm + submit handling. `onSubmit(values)` must return a
  * promise; 422 errors are mapped to fields automatically.
  */
 export function FormModal({ open, onClose, title, description, fields, initialValues, onSubmit, submitLabel = 'Save', size = 'lg', columns = 2, notice }) {
+  const uiText = useUiText();
   const form = useForm(initialValues || {});
   const { reset } = form;
 
@@ -46,10 +48,10 @@ export function FormModal({ open, onClose, title, description, fields, initialVa
       footer={
         <>
           <Button variant="secondary" onClick={onClose} disabled={submitting}>
-            Cancel
+            {uiText('Cancel')}
           </Button>
           <Button onClick={handleSubmit} loading={submitting}>
-            {submitLabel}
+            {uiText(submitLabel)}
           </Button>
         </>
       }
