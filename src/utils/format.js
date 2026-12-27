@@ -1,4 +1,8 @@
 /** Display helpers shared across pages. */
+import i18n from '@/i18n';
+
+const localeCodes = { en: 'en-US', si: 'si-LK', ta: 'ta-LK' };
+const activeLocale = () => localeCodes[i18n.resolvedLanguage] || localeCodes.en;
 
 export const titleCase = (value) =>
   value == null
@@ -13,14 +17,14 @@ export function formatDate(value, opts = {}) {
   if (!value) return '—';
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return String(value);
-  return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', ...opts });
+  return d.toLocaleDateString(activeLocale(), { year: 'numeric', month: 'short', day: 'numeric', ...opts });
 }
 
 export function formatDateTime(value) {
   if (!value) return '—';
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return String(value);
-  return d.toLocaleString(undefined, {
+  return d.toLocaleString(activeLocale(), {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -53,7 +57,7 @@ export function formatMoney(amount, currency = 'LKR') {
   const n = Number(amount);
   if (Number.isNaN(n)) return String(amount);
   try {
-    return new Intl.NumberFormat(undefined, { style: 'currency', currency, maximumFractionDigits: 2 }).format(n);
+  return new Intl.NumberFormat(activeLocale(), { style: 'currency', currency, maximumFractionDigits: 2 }).format(n);
   } catch {
     return `${currency} ${n.toFixed(2)}`;
   }
@@ -146,3 +150,7 @@ export function normalizePage(payload) {
 
 /** Builds a WhatsApp deep link from a phone number. */
 export const whatsappLink = (phone) => (phone ? `https://wa.me/${String(phone).replace(/[^0-9]/g, '')}` : null);
+export function formatNumber(value, options) {
+  return new Intl.NumberFormat(activeLocale(), options).format(value);
+}
+
