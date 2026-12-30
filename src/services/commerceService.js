@@ -40,6 +40,13 @@ export const businessService = {
   list: () => api.get('/businesses').then((r) => r.data),
   get: (id) => api.get(`/businesses/${id}`).then((r) => r.data.data),
   create: (values) => api.post('/businesses', toFormData(values)).then((r) => r.data),
+  resubmit: (id, values) => {
+    const data = toFormData(values);
+    ['description', 'address', 'city', 'district', 'website'].forEach((key) => {
+      if (values[key] === '') data.set(key, '');
+    });
+    return api.post(`/businesses/${id}/resubmit`, data).then((r) => r.data);
+  },
   update: (id, payload) => api.put(`/businesses/${id}`, payload).then((r) => r.data),
   remove: (id) => api.delete(`/businesses/${id}`).then((r) => r.data),
   types: () => api.get('/business-types').then((r) => r.data.data),
