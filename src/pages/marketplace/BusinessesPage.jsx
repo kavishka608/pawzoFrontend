@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Plus, Building2, Pencil, Trash2, FileText, X, Phone, Mail, Globe, MapPin } from 'lucide-react';
 import toast from 'react-hot-toast';
@@ -63,23 +63,29 @@ function DocumentsField({ values, setValue, errors }) {
   );
 }
 
-const baseFields = (types, isNew) => [
+const baseFields = (types, isNew, includeDocuments = isNew) => [
   ...(isNew ? [{ name: 'business_type_id', label: 'Business type', type: 'select', required: true, options: types }] : []),
   { name: 'name', label: 'Business name', required: true, maxLength: 255 },
-  { name: 'phone', label: 'Phone', type: 'tel', required: true, maxLength: 20 },
+  { name: 'phone', label: 'Phone', type: 'tel', required: true, maxLength: 20, pattern: /^(?:0[1-9][0-9]{8}|\+94[1-9][0-9]{8})$/, patternMessage: 'Enter a valid Sri Lankan phone number, e.g. 0771234567 or +94771234567.' },
   { name: 'email', label: 'Email', type: 'email', required: true, maxLength: 255 },
   { name: 'website', label: 'Website', type: 'url', maxLength: 255, placeholder: 'https://', pattern: /^https?:\/\/.+/, patternMessage: 'Enter a full URL starting with http(s)://' },
   { name: 'address', label: 'Address', maxLength: 255, span: 2 },
   { name: 'city', label: 'City', maxLength: 100 },
   { name: 'district', label: 'District', maxLength: 100 },
   { name: 'description', label: 'About the business', type: 'textarea', maxLength: 5000 },
-  ...(isNew
+  ...(includeDocuments
     ? [
         {
           name: 'documents',
           type: 'custom',
           render: (ctx) => <DocumentsField {...ctx} />,
-          validate: (docs) => (docs.some((d) => !d.type.trim() || !d.file) ? 'Each document needs a type and a file.' : undefined),
+          validate: (docs) => {
+            if (docs.length > 5) return 'Upload no more than 5 documents.';
+            if (docs.some((d) => !d.type.trim() || !d.file)) return 'Each document needs a type and a file.';
+            if (docs.some((d) => d.file.size > 10 * 1024 * 1024)) return 'Each document must be 10 MB or smaller.';
+            if (docs.some((d) => !/\.(pdf|jpe?g|png|webp)$/i.test(d.file.name))) return 'Choose a PDF, JPG, JPEG, PNG or WEBP file.';
+            return undefined;
+          },
           required: true,
           label: 'Documents',
         },
@@ -117,6 +123,8 @@ function Businesses() {
   const types = useBusinessTypes();
   const [creating, setCreating] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [resubmitting, setResubmitting] = useState(null);
+  const resubmittingRef = useRef(false);
   const [deleting, setDeleting] = useState(null);
   const { data, isLoading } = useQuery({ queryKey: ['businesses'], queryFn: businessService.list });
   const del = useApiMutation((b) => businessService.remove(b.id), { success: 'Business deleted.', invalidate: [['businesses']], onSuccess: () => setDeleting(null) });
@@ -186,7 +194,12 @@ function Businesses() {
                   ))}
                 </div>
               )}
-              <div className="mt-5 flex gap-2 border-t border-slate-100 pt-4">
+              <div className="mt-5 flex flex-wrap gap-2 border-t border-slate-100 pt-4">
+                {b.status === 'rejected' && (
+                  <Button size="sm" onClick={() => setResubmitting(b)}>
+                    Resubmit for verification
+                  </Button>
+                )}
                 {b.status !== 'approved' && (
                   <Button size="sm" variant="secondary" icon={Pencil} onClick={() => setEditing(b)}>
                     Edit details
@@ -224,6 +237,49 @@ function Businesses() {
         </section>
       )}
 
+      <FormModal
+        open={Boolean(resubmitting)}
+        onClose={() => { if (!resubmittingRef.current) setResubmitting(null); }}
+        title="Resubmit for verification"
+        size="xl"
+        fields={baseFields(types, false, true)}
+        initialValues={initial(resubmitting)}
+        submitLabel="Resubmit for verification"
+        notice={resubmitting && (
+          <div className="space-y-3">
+            {resubmitting.rejection_reason && <Alert tone="error" title="Application rejected">{resubmitting.rejection_reason}</Alert>}
+            <Alert tone="warning">Upload a complete replacement set. Existing documents will be replaced after successful resubmission.</Alert>
+            {resubmitting.documents?.length > 0 && (
+              <div>
+                <p className="mb-2 text-sm font-medium text-slate-700">Existing verification documents</p>
+                <div className="flex flex-wrap gap-2">
+                  {resubmitting.documents.map((d) => (
+                    <BusinessDocumentDownload key={d.id} businessId={resubmitting.id} documentInfo={d} className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-primary-200">
+                      <FileText className="h-3.5 w-3.5" /> {d.document_type}
+                    </BusinessDocumentDownload>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+        onSubmit={async (v) => {
+          if (resubmittingRef.current) throw new Error('Submission already in progress.');
+          resubmittingRef.current = true;
+          try {
+            const { business_type_id, documents, ...details } = v;
+            const result = await businessService.resubmit(resubmitting.id, { ...details, documents: documents.map((d) => ({ type: d.type.trim(), file: d.file })) });
+            qc.setQueryData(['businesses'], (current) => current && ({
+              ...current,
+              my_businesses: current.my_businesses?.map((b) => b.id === result.business.id ? result.business : b),
+            }));
+            toast.success('Application resubmitted — awaiting admin approval.');
+            qc.invalidateQueries({ queryKey: ['businesses'] });
+          } finally {
+            resubmittingRef.current = false;
+          }
+        }}
+      />
       <FormModal
         open={creating}
         onClose={() => setCreating(false)}
