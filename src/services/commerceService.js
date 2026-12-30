@@ -43,6 +43,11 @@ export const businessService = {
   update: (id, payload) => api.put(`/businesses/${id}`, payload).then((r) => r.data),
   remove: (id) => api.delete(`/businesses/${id}`).then((r) => r.data),
   types: () => api.get('/business-types').then((r) => r.data.data),
+  downloadDocument: (businessId, documentId) =>
+  api.get(
+    `/businesses/${businessId}/documents/${documentId}`,
+    { responseType: 'blob' }
+  ).then((r) => r.data),
 };
 
 /** Marketplace products (Laravel length-aware paginator responses). */

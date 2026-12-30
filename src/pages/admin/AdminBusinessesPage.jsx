@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
 import { Check, X, Eye, FileText, Building2 } from 'lucide-react';
 import { PageHeader, DataTable, StatusBadge, Button, ConfirmDialog, Modal, Spinner, Badge, EmptyState } from '@/components/ui';
+import { BusinessDocumentDownload } from '@/components/shared/BusinessDocumentDownload';
 import { adminService } from '@/services/adminService';
-import { storageUrl, getErrorMessage } from '@/services/apiClient';
+import { getErrorMessage } from '@/services/apiClient';
 import { useApiMutation } from '@/hooks/useApi';
 import { formatBytes, formatDate, formatDateTime, normalizePage } from '@/utils/format';
 import { ApprovalTabs } from './ApprovalQueue';
@@ -109,13 +110,13 @@ function BusinessModal({ business, onClose, onApprove, onReject }) {
             <ul className="grid gap-2 sm:grid-cols-2">
               {b.documents?.map((d) => (
                 <li key={d.id}>
-                  <a href={storageUrl(d.file_path)} target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-slate-200 p-3 hover:border-primary-300 hover:bg-primary-50/30">
+                  <BusinessDocumentDownload businessId={b.id} documentInfo={d} className="flex items-center gap-3 rounded-xl border border-slate-200 p-3 text-left hover:border-primary-300 hover:bg-primary-50/30">
                     <FileText className="h-5 w-5 text-primary-600" />
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-semibold text-slate-800">{d.document_type}</span>
                       <span className="block truncate text-xs text-slate-500">{d.original_name} · {formatBytes(d.file_size)}</span>
                     </span>
-                  </a>
+                  </BusinessDocumentDownload>
                 </li>
               ))}
             </ul>

@@ -4,8 +4,8 @@ import { Plus, Building2, Pencil, Trash2, FileText, X, Phone, Mail, Globe, MapPi
 import toast from 'react-hot-toast';
 import { PageHeader, Card, Button, StatusBadge, EmptyState, Skeleton, ConfirmDialog, Alert, Input, Badge } from '@/components/ui';
 import { FormModal } from '@/components/forms/FormModal';
+import { BusinessDocumentDownload } from '@/components/shared/BusinessDocumentDownload';
 import { businessService } from '@/services/commerceService';
-import { storageUrl } from '@/services/apiClient';
 import { useApiMutation } from '@/hooks/useApi';
 import { useBusinessTypes } from '@/hooks/useCategories';
 import { formatDate } from '@/utils/format';
@@ -180,9 +180,9 @@ function Businesses() {
               {b.documents?.length > 0 && (
                 <div className="mt-4 flex flex-wrap gap-2">
                   {b.documents.map((d) => (
-                    <a key={d.id} href={storageUrl(d.file_path)} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-primary-200">
+                    <BusinessDocumentDownload key={d.id} businessId={b.id} documentInfo={d} className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700 hover:border-primary-200">
                       <FileText className="h-3.5 w-3.5" /> {d.document_type}
-                    </a>
+                    </BusinessDocumentDownload>
                   ))}
                 </div>
               )}
